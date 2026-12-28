@@ -55,7 +55,6 @@
         .page.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* 顶部导航条 */
         .top-bar {
             margin: 0 -18px 18px;
             height: 56px;
@@ -99,7 +98,7 @@
         .btn:active { transform: scale(0.98); }
         .btn-outline { background: #fff; color: var(--purple-main); border: 2px solid var(--purple-light); box-shadow: none; }
 
-        /* ========== 开始页 ========== */
+        /* 开始页 */
         #startPage {
             display: none;
             flex-direction: column;
@@ -164,7 +163,6 @@
         .start-card-title { font-size: 20px; font-weight: 900; color: var(--text-dark); margin-bottom: 6px; }
         .start-card-sub { font-size: 14px; color: var(--text-gray); margin-bottom: 18px; }
 
-        /* 动物塑图鉴卡片 */
         .gallery-card {
             background: #fff;
             border-radius: 22px;
@@ -213,7 +211,7 @@
             font-weight: 600;
         }
 
-        /* ========== 完整图鉴/解析页 ========== */
+        /* 图鉴解析页 */
         #encyclopediaPage {
             padding: 0 0 32px;
             background: linear-gradient(180deg, #f3effc 0%, #f7f5fc 100%);
@@ -388,22 +386,22 @@
             background: var(--purple-main);
         }
 
-        /* ========== 测试页 ========== */
+        /* 测试页 */
         #testPage { padding-top: 24px; }
         .progress-container { width: 100%; height: 6px; background: var(--purple-light); border-radius: 3px; margin-bottom: 28px;}
         .progress-bar { width: 0%; height: 100%; background: var(--purple-main); border-radius: 3px; transition: width 0.3s ease; }
         .q-num { font-size: 14px; color: var(--purple-main); margin-bottom: 12px; font-weight: bold; letter-spacing: 1px;}
-        .q-text { font-size: 21px; font-weight: 900; margin-bottom: 24px; line-height: 1.5; background: #fff; padding: 22px; border-radius: 20px; box-shadow: 0 6px 20px rgba(124, 105, 181, 0.06); color: var(--text-dark);}
+        .q-text { font-size: 20px; font-weight: 900; margin-bottom: 24px; line-height: 1.5; background: #fff; padding: 22px; border-radius: 20px; box-shadow: 0 6px 20px rgba(124, 105, 181, 0.06); color: var(--text-dark);}
         .option {
             background: #fff; border: 2px solid transparent;
-            padding: 18px 20px; border-radius: 16px; margin-bottom: 14px;
-            font-size: 15.5px; cursor: pointer; transition: all 0.2s;
+            padding: 16px 18px; border-radius: 16px; margin-bottom: 14px;
+            font-size: 15px; cursor: pointer; transition: all 0.2s;
             box-shadow: 0 4px 10px rgba(0,0,0,0.03); line-height: 1.5; color: #444;
         }
         .option.selected { border-color: var(--purple-main); background: var(--purple-bg); font-weight: bold; color: var(--purple-main);}
         .action-btns { display: flex; gap: 14px; margin-top: 26px; padding-bottom: 30px;}
 
-        /* ========== 结果页 ========== */
+        /* 结果页 */
         #resultPage {
             padding: 0 18px 40px;
             background: linear-gradient(180deg, #f3effc 0%, #f8f7fc 260px);
@@ -503,10 +501,24 @@
         .card-border-purple { border-left: 6px solid var(--border-purple); }
         .card-text { font-size: 14.5px; color: #444; line-height: 1.8; text-align: justify;}
 
+        .core-title {
+            font-size: 17px;
+            font-weight: 900;
+            color: #2d2a38;
+            margin-bottom: 8px;
+        }
+        .core-tag {
+            font-size: 13px;
+            color: #7c69b5;
+            font-weight: 700;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #eee;
+        }
         .habit-list-result {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
         }
         .habit-list-result .habit-item {
             font-size: 14.5px;
@@ -555,7 +567,7 @@
         .bar-fill { height: 100%; background: linear-gradient(90deg, #a99be2 0%, #7c69b5 100%); border-radius: 5px; transition: width 0.8s ease;}
         .dim-desc { font-size: 14px; color: #555; line-height: 1.65;}
 
-        /* ========== 弹窗通用 ========== */
+        /* 弹窗 */
         .modal-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(45, 42, 56, 0.45); backdrop-filter: blur(4px);
@@ -572,7 +584,6 @@
         .history-item { background: var(--bg-main); padding: 14px; border-radius: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;}
         .history-animal { font-weight: bold; font-size: 15px; color: var(--text-dark);}
 
-        /* 兑换码弹窗 */
         .code-modal-title {
             font-size: 19px;
             font-weight: 900;
@@ -609,17 +620,14 @@
             min-height: 20px;
             margin-bottom: 12px;
         }
-        .code-actions {
-            display: flex;
-            gap: 10px;
-        }
+        .code-actions { display: flex; gap: 10px; }
         .code-actions .btn { padding: 13px; font-size: 15px; }
     </style>
 </head>
 <body>
 <div class="container">
 
-    <!-- ========== 开始页 ========== -->
+    <!-- 开始页 -->
     <div id="startPage" class="page active">
         <div class="top-bar">
             ANIMAL PERSONA TEST
@@ -648,7 +656,7 @@
         </div>
     </div>
 
-    <!-- ========== 完整图鉴/解析页 ========== -->
+    <!-- 图鉴解析页 -->
     <div id="encyclopediaPage" class="page">
         <div class="enc-header">
             <button class="enc-back-btn" onclick="switchPage('startPage')">← 返回</button>
@@ -664,7 +672,7 @@
         </div>
     </div>
 
-    <!-- ========== 测试页 ========== -->
+    <!-- 测试页 -->
     <div id="testPage" class="page">
         <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
         <div class="q-num" id="qNum">第 1 / 30 题</div>
@@ -677,7 +685,7 @@
         </div>
     </div>
 
-    <!-- ========== 结果页 ========== -->
+    <!-- 结果页 -->
     <div id="resultPage" class="page">
         <div class="res-top-banner">
             <div class="res-banner-eyebrow">你的动物原型</div>
@@ -687,27 +695,25 @@
             <div class="res-traits-row" id="rTraitsRow"></div>
         </div>
 
-        <!-- 模块1：核心画像 -->
         <div class="module-title">核心画像</div>
         <div class="quote-card" id="rQuote"></div>
         <div class="result-card card-border-yellow">
+            <div class="core-title" id="rTitle"></div>
+            <div class="core-tag" id="rTag"></div>
             <div class="card-text habit-list-result" id="rDetail">加载中...</div>
         </div>
 
-        <!-- 模块2：7大性格维度分析 -->
         <div class="module-title">性格维度分析</div>
         <div class="radar-card">
             <div id="radarChart"></div>
         </div>
         <div id="dimensionList"></div>
 
-        <!-- 模块3：职场生存法则 -->
         <div class="module-title">职场生存法则</div>
         <div class="result-card card-border-green">
             <div class="card-text" id="rWork">加载中...</div>
         </div>
 
-        <!-- 模块4：恋爱雷达 -->
         <div class="module-title">恋爱雷达</div>
         <div class="result-card card-border-pink">
             <div class="card-text" id="rLove">加载中...</div>
@@ -746,13 +752,12 @@
 <script>
     const dimensions = ["支配性", "审美性", "安全感", "灵活性", "社交性", "服从性", "力量感"];
 
-    // 20种动物数据：radar 对应 [支配性, 审美性, 安全感, 灵活性, 社交性, 服从性, 力量感]
     const animalsDB = {
         "猫": {
             emoji: "🐱", archetype: "傲娇边界者", traits: ["嘴硬心软", "高边界", "暗中观察"],
+            title: "表面高冷独立 × 内心极度缺爱", tag: "【属性标签】高边界MAX × 傲娇MAX",
             radar: [65, 80, 45, 75, 40, 20, 55],
             quote: "“嘴上说着不需要谁，尾巴却悄悄勾住了你的衣角。”",
-            desc: "你像猫一样，傲娇是本能，喜欢却很少直白说出口。看似高冷独立，其实一直在暗中观察你的一举一动；领地意识极强，讨厌被强行打扰，却会在信任的人面前翻出肚皮。",
             work: "表面靠谱好员工，内心只想准点下班。遇到甩锅，你能优雅又不失礼貌地怼回去。",
             love: "独处与依恋反复横跳，看似难以取悦，其实一点小温暖就能收买；爱你时你是全世界。",
             encyclopedia: [
@@ -764,9 +769,9 @@
         },
         "狗": {
             emoji: "🐶", archetype: "热忱陪伴者", traits: ["忠诚直给", "高共情", "保护欲强"],
+            title: "表面热情讨好 × 内心内耗敏感", tag: "【属性标签】低边界MAX × 忠诚度MAX",
             radar: [35, 40, 60, 60, 90, 85, 55],
             quote: "“你只要给我一点点回应，我就会守在你一回头就能看见的地方。”",
-            desc: "你像狗一样，热情直给、忠诚刻在骨子里，认定了就绝不轻易改变。对外人警惕，对自己人却毫无保留地护着；一点夸奖就能高兴一整天，但也怕被丢下。",
             work: "团队里的气氛担当和老好人，谁找你帮忙都不忍心拒绝，但深夜也容易因一句话内耗。",
             love: "爱是直球与陪伴，占有欲藏在“不许你喜欢别的狗”里；记性很好，你随口说的话都当真。",
             encyclopedia: [
@@ -778,9 +783,9 @@
         },
         "兔子": {
             emoji: "🐰", archetype: "外柔内刚者", traits: ["温顺柔软", "听觉敏锐", "逼急咬人"],
+            title: "表面软萌易受惊 × 内心暴躁记仇", tag: "【属性标签】敏感MAX × 报复心MAX",
             radar: [25, 65, 25, 60, 55, 70, 35],
             quote: "“看起来柔软好欺负，被逼急了也会红着眼咬住不松口。”",
-            desc: "你像兔子一样，温顺柔软、泪腺发达，对气氛和情绪变化极度敏锐。内心渴望被坚定偏爱，又怕成为别人的负担；看似柔弱，其实韧性惊人，逼急了会当场翻旧账。",
             work: "表面温和配合，心里什么都听得真切；不喜欢冲突，但底线被踩到会突然爆发。",
             love: "需要坚定承诺与实打实的安全感；容易心软，也容易受惊，需要被温柔而明确地接住。",
             encyclopedia: [
@@ -792,9 +797,9 @@
         },
         "猪": {
             emoji: "🐷", archetype: "松弛生活家", traits: ["随性通透", "高抗压", "干饭第一"],
+            title: "表面随性佛系 × 内心人间清醒", tag: "【属性标签】抗压MAX × 食欲MAX",
             radar: [35, 50, 85, 45, 75, 60, 60],
             quote: "“天塌下来先吃饱再说，清醒的人从不拿焦虑惩罚自己。”",
-            desc: "你像小猪一样，情绪稳定得让人羡慕，看似随性不争，其实比谁都活得通透。遇到难题吃顿好的就能回血，只要不触碰底线，一切好商量。",
             work: "职场松弛派，看似什么都不争，其实心里门儿清；能者多劳，但主打一个先照顾好自己。",
             love: "情绪稳定器，很少无理取闹；对伴侣包容度高，愿意一起把日子过得热气腾腾。",
             encyclopedia: [
@@ -806,9 +811,9 @@
         },
         "仓鼠": {
             emoji: "🐹", archetype: "秩序囤积者", traits: ["细致靠谱", "重秩序", "囤货安全感"],
+            title: "表面勤奋秩序 × 内心重度焦虑", tag: "【属性标签】囤积癖MAX × 领地意识MAX",
             radar: [45, 55, 40, 50, 55, 78, 42],
             quote: "“把喜欢的东西满满当当囤在身边，才有对抗世界的底气。”",
-            desc: "你像仓鼠一样，勤奋细致，是极靠谱的执行者。喜欢把一切安排得井井有条，安全感来自充足准备和满满库存；一旦秩序被打乱，就会明显焦虑。",
             work: "最让人放心的执行者，计划清楚、进度可控；讨厌别人动自己的东西或临时改流程。",
             love: "喜欢照顾人，看到在意的人就想疯狂投喂；安全感来自实实在在的陪伴与准备。",
             encyclopedia: [
@@ -820,9 +825,9 @@
         },
         "狐狸": {
             emoji: "🦊", archetype: "机敏破局者", traits: ["聪明狡黠", "洞察人心", "纯爱内核"],
+            title: "表面狡猾机灵 × 内心纯爱战神", tag: "【属性标签】逃避型MAX × 智商MAX",
             radar: [78, 82, 48, 90, 82, 22, 65],
             quote: "“千年的道行，最后往往败给一个毫无防备的真诚拥抱。”",
-            desc: "你像狐狸一样，灵气与聪明天成，擅长洞察人心、灵活应变。边界感看似模糊，其实算得很清；爱玩暧昧与试探，可内心极其害怕自己不够特别，反复确认自己是不是唯一。",
             work: "解决问题的高手，总能找到捷径；最烦笨人和死板流程，遇到麻烦表面稳得住，心里已在盘算退路。",
             love: "看似多情，实则深情都藏在层层算计之下；一旦遇到真正降伏你的人，会变成纯爱战神。",
             encyclopedia: [
@@ -834,9 +839,9 @@
         },
         "蛇": {
             emoji: "🐍", archetype: "冷感掌控者", traits: ["神秘慵懒", "一击致命", "独占欲强"],
+            title: "表面潜伏危险 × 内心渴望温暖", tag: "【属性标签】腹黑MAX × 占有欲MAX",
             radar: [86, 75, 45, 68, 28, 15, 88],
             quote: "“看似慵懒冷淡，靠近时才知道什么是令人窒息的缠绕。”",
-            desc: "你像蛇一样，神秘慵懒、体温偏低，自带危险又迷人的距离感。平时话不多，却耐心十足，擅长静静等待时机；一旦锁定，就会以温柔缠绕的方式彻底占有。",
             work: "平时省力蛰伏，关键时刻一击致命；不惹事也绝不怕事，最擅长冷静处理麻烦。",
             love: "独占欲与护短属性极强，爱是窒息般的拥抱；外冷内热，认定之后会反复给出执着与安全感。",
             encyclopedia: [
@@ -848,9 +853,9 @@
         },
         "狼": {
             emoji: "🐺", archetype: "孤傲掠食者", traits: ["目标感强", "外冷内热", "极护短"],
+            title: "表面孤傲野性 × 内心渴望群居", tag: "【属性标签】极度忠诚MAX × 慕强MAX",
             radar: [92, 52, 60, 65, 42, 25, 92],
             quote: "“生来孤傲难驯，却愿意为你一个人收起所有爪牙。”",
-            desc: "你像狼一样，孤傲独立、执行力极强，锁定目标后不动声色地靠近。对外冷硬强势，却把温柔留给唯一被允许进入领地的人；野性难驯，但护短到极致。",
             work: "目标导向、效率极高；讨厌拖后腿的队友，喜欢单打独斗，也珍惜真正能并肩作战的伙伴。",
             love: "占有欲写在本能里，享受追逐也享受征服；爱你会标记你，也会为你对抗全世界。",
             encyclopedia: [
@@ -862,9 +867,9 @@
         },
         "熊": {
             emoji: "🐻", archetype: "沉稳庇护者", traits: ["敦厚靠谱", "力量感强", "护食护短"],
+            title: "表面憨厚力量 × 内心暴躁护食", tag: "【属性标签】冬眠周期MAX × 武力值MAX",
             radar: [70, 35, 75, 30, 40, 45, 95],
             quote: "“平时老实好说话，但千万别碰我护着的人和刚端上桌的饭。”",
-            desc: "你像熊一样，看似敦厚老实，其实心里门儿清。关键时刻极靠谱，能给人强烈的安全感；平时不爱计较，但睡觉和吃饭时被打扰，起床气与力量感会瞬间拉满。",
             work: "低调务实，关键时刻最扛事；不喜欢花哨口号，看重实际结果与安稳秩序。",
             love: "不够浪漫却非常有安全感，习惯用行动证明爱：带你吃顿好的，也把你护在身后。",
             encyclopedia: [
@@ -876,9 +881,9 @@
         },
         "海豚": {
             emoji: "🐬", archetype: "灵动乐子人", traits: ["高情商", "浪漫制造", "爱恶作剧"],
+            title: "表面活泼交际 × 内心戏弄乐子人", tag: "【属性标签】共情力MAX × 恶作剧MAX",
             radar: [50, 72, 65, 86, 95, 45, 55],
             quote: "“灵魂太无趣，所以总想在正经世界里偷偷制造一点浪漫。”",
-            desc: "你像海豚一样，高智商且极擅长社交，是人群里的润滑剂。讨厌无聊，总能想出新鲜创意和浪漫点子，偶尔还爱搞点恶作剧戏弄大家，但需要能跟上你节奏的人。",
             work: "团队气氛与沟通担当，情商在线；最怕枯燥重复，适合创意、沟通和需要灵感的角色。",
             love: "很懂制造浪漫与情绪价值，但也容易让人觉得抓不住；需要伴侣陪你一起玩、一起疯。",
             encyclopedia: [
@@ -890,9 +895,9 @@
         },
         "水母": {
             emoji: "🪼", archetype: "透明防御者", traits: ["柔软敏感", "随波逐流", "暗藏毒刺"],
+            title: "表面透明柔弱 × 内心有毒漂浮", tag: "【属性标签】随波逐流MAX × 暗中蛰人MAX",
             radar: [32, 82, 25, 80, 40, 48, 35],
             quote: "“透明得好像没有脾气，其实每一根触须都藏着底线。”",
-            desc: "你像水母一样，看起来人畜无害、随波逐流，其实防备心极重。平时极度敏感、容易内耗；一旦被惹毛，反击会让人措手不及，是温柔的隐形狠角色。",
             work: "表面温和好说话，实际边界清晰；平时不显山露水，一旦被逼急会突然亮出毒刺。",
             love: "极度细腻敏感，表面不说，内心已反复演练千百遍；需要极其温柔稳定的呵护。",
             encyclopedia: [
@@ -904,9 +909,9 @@
         },
         "企鹅": {
             emoji: "🐧", archetype: "执着守诺者", traits: ["守序", "认死理", "长情专一"],
+            title: "表面笨拙抗冻 × 内心极度专一", tag: "【属性标签】排队强迫症MAX × 认死理MAX",
             radar: [55, 58, 70, 35, 65, 82, 55],
             quote: "“认准一条路、一个人，再冷的风雪我也陪你站到底。”",
-            desc: "你像企鹅一样，遵守规则、团队意识强，做事按部就班。虽然不够灵活，却在认定的领域里极其可靠；对待感情认死理，一旦认定就会一直走下去。",
             work: "重视规范与流程，责任心强、抗压耐寒；交给你的事会一板一眼做到位。",
             love: "忠诚度极高，不玩花哨套路；一旦认定一个人，就会用长期陪伴证明深情。",
             encyclopedia: [
@@ -918,9 +923,9 @@
         },
         "猫头鹰": {
             emoji: "🦉", archetype: "深夜思辨者", traits: ["洞察力强", "逻辑严密", "慢热夜行"],
+            title: "表面智慧深思 × 内心古怪夜行", tag: "【属性标签】夜间清醒MAX × 洞察力MAX",
             radar: [65, 75, 60, 45, 30, 50, 65],
             quote: "“白天把情绪藏进羽毛里，深夜才把灵魂摊开清醒思考。”",
-            desc: "你像猫头鹰一样，是夜间脑暴达人，逻辑严密、洞察力强。看起来很聪明，偶尔却会犯点小迷糊；非常慢热，遇到喜欢的人反而会疯狂分析。",
             work: "擅长深度思考与独立判断，夜间灵感最旺盛；不喜欢无效社交，更看重逻辑和事实。",
             love: "慢热谨慎，越在乎越容易反复推演；需要耐心的人慢慢走近，并接纳你的古怪与清醒。",
             encyclopedia: [
@@ -932,9 +937,9 @@
         },
         "天鹅": {
             emoji: "🦢", archetype: "优雅完美者", traits: ["追求完美", "洁癖体面", "死鸭子嘴硬"],
+            title: "表面优雅高傲 × 内心暴躁洁癖", tag: "【属性标签】战斗力MAX × 死鸭子嘴硬MAX",
             radar: [75, 95, 55, 50, 60, 30, 72],
             quote: "“就算心里已经兵荒马乱，表面也要优雅体面地赢回一局。”",
-            desc: "你像天鹅一样，对美感与体面近乎苛刻，讨厌邋遢和敷衍。表面优雅高贵，骨子里却很有战斗力；哪怕内心崩溃也要维持体面，喜欢一个人却绝不先低头。",
             work: "凡事追求高标准，讨厌混乱低效；即使情绪波动，也会先稳住场面把问题解决漂亮。",
             love: "嘴硬心软第一名，渴望被偏爱却总说无所谓；需要懂你骄傲背后的柔软。",
             encyclopedia: [
@@ -946,9 +951,9 @@
         },
         "乌鸦": {
             emoji: "🐦‍⬛", archetype: "暗夜洞察者", traits: ["反骨聪明", "信息收集", "强记仇"],
+            title: "表面厄运恶作剧 × 内心聪明护短", tag: "【属性标签】收集癖MAX × 记仇MAX",
             radar: [72, 60, 50, 85, 55, 22, 72],
             quote: "“聪明和记仇我都占，别随便欺负我在乎的人。”",
-            desc: "你像乌鸦一样，思维跳脱、不按常理出牌，总能发现别人忽略的机会。有收集信息与物件的癖好，聪明且记仇，对自己人却极其护短。",
             work: "不走寻常路的黑马，擅长找信息差与奇招；表面随性，关键时刻一鸣惊人。",
             love: "看似不着调，其实非常专一护短；一旦把你当成珍宝，就不允许任何人欺负。",
             encyclopedia: [
@@ -960,9 +965,9 @@
         },
         "蝴蝶": {
             emoji: "🦋", archetype: "自由漫游者", traits: ["灵动创意", "向往自由", "怕被束缚"],
+            title: "表面花心变装 × 内心渴望自由", tag: "【属性标签】向往自由MAX × 怕束缚MAX",
             radar: [30, 95, 35, 95, 75, 32, 25],
             quote: "“别试图把风关进笼子，我只会停在愿意欣赏我的春天。”",
-            desc: "你像蝴蝶一样，心思跳跃、创意无限，对美与新鲜感有天然渴望。讨厌重复无聊和任何束缚；看似花心轻盈，其实内心很怕受伤，只渴望真正自由的停留。",
             work: "百变创意精灵，灵感型选手；重复枯燥会迅速耗尽你的热情，需要空间和新鲜挑战。",
             love: "需要自由与浪漫并存，一旦感到受限或无趣就会飞走；真正想要的，是能欣赏你又不困住你的人。",
             encyclopedia: [
@@ -974,9 +979,9 @@
         },
         "树懒": {
             emoji: "🦥", archetype: "低耗慢活者", traits: ["0.5倍速", "省电模式", "随遇而安"],
+            title: "表面极慢懒散 × 内心重度拖延", tag: "【属性标签】反射弧MAX × 省电模式MAX",
             radar: [20, 40, 75, 15, 35, 50, 30],
             quote: "“地球又不会跑，按自己的0.5倍速活，才不算辜负今天。”",
-            desc: "你像树懒一样，拥有独属于自己的慢节奏。能坐着绝不站着，不到最后一刻不启动；不是不会，只是不想浪费能量。讨厌剧烈冲突，随遇而安，需要能包容你慢拍子的人。",
             work: "低耗能反内卷选手，看似拖延，其实有自己的节奏；一旦真正上心也能稳稳完成。",
             love: "超级佛系，不喜欢翻来覆去的拉扯；最合适的是不急不躁、愿意等你慢慢靠近的伴侣。",
             encyclopedia: [
@@ -988,9 +993,9 @@
         },
         "刺猬": {
             emoji: "🦔", archetype: "应激防御者", traits: ["满身尖刺", "极度心软", "怕被批评"],
+            title: "表面防备竖刺 × 内心柔软应激", tag: "【属性标签】防御力MAX × 敏感度MAX",
             radar: [55, 50, 20, 40, 30, 20, 60],
             quote: "“满身尖刺不是为了伤人，只是还没确认你是否足够安全。”",
-            desc: "你像刺猬一样，防御心极强，最怕被批评或突然冒犯。一旦感到危险就本能竖起全身的刺，把靠近的人推开；但尖刺之下，是极其柔软且容易心软的内核。",
             work: "警觉性高，对否定和甩锅反应很大；嘴硬带刺只是自保，其实非常需要被尊重与认可。",
             love: "敏感多疑、容易把小事放大；需要极有耐心的人慢慢靠近，给你稳定不越界的安全感。",
             encyclopedia: [
@@ -1002,9 +1007,9 @@
         },
         "考拉": {
             emoji: "🐨", archetype: "安心依附者", traits: ["嗜睡温顺", "讨厌改变", "粘人挂件"],
+            title: "表面嗜睡呆萌 × 内心暴躁认主", tag: "【属性标签】睡眠时长MAX × 挂件MAX",
             radar: [25, 55, 45, 20, 45, 78, 35],
             quote: "“不想改变什么，只想安静地挂在你身上做完这一场梦。”",
-            desc: "你像考拉一样，大部分时间处于温和省电模式。安静顺从、讨厌改变，一旦习惯某种流程就不想被打扰；在感情里极其粘人，认定了就会像挂件一样依赖且忠诚。",
             work: "按部就班、安静配合，最怕流程反复变动；熟悉后很稳定，但需要自己的省电缓冲时间。",
             love: "极度依恋、恨不得长在伴侣身上；缺乏安全感时容易吃醋，但认定后几乎不会背叛。",
             encyclopedia: [
@@ -1016,9 +1021,9 @@
         },
         "小鹿": {
             emoji: "🦌", archetype: "温柔感知者", traits: ["敏锐温和", "易受惊", "有分寸"],
+            title: "表面警惕胆小 × 内心温婉清澈", tag: "【属性标签】警觉性MAX × 易受惊MAX",
             radar: [30, 80, 30, 65, 50, 65, 40],
             quote: "“林间一点风吹草动我就退回三步，但你的温柔能让我重新走近。”",
-            desc: "你像林间的小鹿，先感受气氛，再决定靠近的距离。细节、善意与安静会让你舒展，常能察觉别人没说出口的需要；温柔不等于没立场，保留节奏是你照顾关系的方式。",
             work: "细心敏锐，能看到别人忽略的细节；容易紧张，需要鼓励与肯定才能发挥得更好。",
             love: "容易患得患失，一点风吹草动就想退回森林；需要被极其温柔且坚定地对待。",
             encyclopedia: [
@@ -1030,187 +1035,187 @@
         }
     };
 
-    // 30道平衡题目：每题4个不同动物，20种动物每种恰好出现6次
+    // 30道精简题目：20种动物各恰好6次，每题4个动物不重复
     const questions = [
         { q: "忙碌了一周，周五晚上你最想怎么过？", options: [
-            { text: "锁起房门窝在角落，谁的消息都不想回，先给自己充电。", animal: "猫" },
-            { text: "约上好友聚餐热闹一下，和喜欢的人待在一起最回血。", animal: "狗" },
-            { text: "彻底放空瘫在床上刷手机，什么正事都不想，先躺平再说。", animal: "猪" },
-            { text: "把节奏调到0.5倍速，能躺着绝不坐着，慢悠悠耗完这一晚。", animal: "树懒" }
+            { text: "锁门独处，谁都不想理。", animal: "猫" },
+            { text: "约朋友聚餐，热闹回血。", animal: "狗" },
+            { text: "瘫床刷手机，彻底放空。", animal: "猪" },
+            { text: "0.5倍速，能躺绝不坐。", animal: "树懒" }
         ]},
-        { q: "如果拥有一个完全不用社交的周末，你会怎么安排？", options: [
-            { text: "抱着抱枕窝在沙发里，安安静静待在自己的小世界。", animal: "考拉" },
-            { text: "一边整理房间一边把冰箱塞满，囤得满满当当才安心。", animal: "仓鼠" },
-            { text: "就算不出门也要把自己收拾得精致体面，保持仪式感。", animal: "天鹅" },
-            { text: "白天补觉，一到深夜大脑彻底清醒，灵感与思绪全冒出来。", animal: "猫头鹰" }
+        { q: "如果拥有一个完全不用社交的周末，你会？", options: [
+            { text: "窝沙发抱枕，安静待着。", animal: "考拉" },
+            { text: "整理房间，把冰箱塞满。", animal: "仓鼠" },
+            { text: "独自也要精致体面。", animal: "天鹅" },
+            { text: "白天补觉，深夜灵感爆发。", animal: "猫头鹰" }
         ]},
         { q: "你的房间或办公桌通常是什么状态？", options: [
-            { text: "东西很多看似杂乱却乱中有序，每样物品都有独特位置。", animal: "乌鸦" },
-            { text: "极简冷淡风，东西少而精，主要是懒得花精力去摆弄。", animal: "蛇" },
-            { text: "井井有条、规则明确，一旦别人弄乱就会浑身不自在。", animal: "企鹅" },
-            { text: "囤货感十足，零食、日用品和备用物塞得满满当当才踏实。", animal: "熊" }
+            { text: "东西多，但乱中有序。", animal: "乌鸦" },
+            { text: "极简少物，懒得摆弄。", animal: "蛇" },
+            { text: "井井有条，乱了会难受。", animal: "企鹅" },
+            { text: "囤满零食日用品才踏实。", animal: "熊" }
         ]},
-        { q: "面对下周才截止的任务，你真实的推进方式更像？", options: [
-            { text: "立刻拆解目标、列出节点，高效按计划稳步推进。", animal: "狼" },
-            { text: "心思容易被新鲜事物勾走，前期边玩边找灵感，后期爆发。", animal: "蝴蝶" },
-            { text: "聪明地找捷径，时不时做一点，绝不在没必要的地方死磕。", animal: "狐狸" },
-            { text: "拖延到临界点才被焦虑推着行动，表面随波逐流内心慌得很。", animal: "水母" }
+        { q: "面对下周才截止的任务，你更像？", options: [
+            { text: "列好计划，高效推进。", animal: "狼" },
+            { text: "边玩边找灵感，后期爆发。", animal: "蝴蝶" },
+            { text: "聪明找捷径，不硬磕。", animal: "狐狸" },
+            { text: "拖到临界点，焦虑赶工。", animal: "水母" }
         ]},
-        { q: "当你极度疲惫或压力爆表时，第一防御反应是？", options: [
-            { text: "瞬间竖起浑身的刺，脾气变冲，谁碰谁倒霉。", animal: "刺猬" },
-            { text: "敏感易受惊，缩回安全壳里切断联系，希望有人哄又怕被打扰。", animal: "兔子" },
-            { text: "找人聊天互动、听点有趣的事，靠人际能量把自己带出低气压。", animal: "海豚" },
-            { text: "对风吹草动格外警觉，容易紧张失落，需要温和的鼓励和肯定。", animal: "小鹿" }
+        { q: "极度疲惫或压力爆表时，你的第一反应是？", options: [
+            { text: "竖起尖刺，脾气变冲。", animal: "刺猬" },
+            { text: "缩回安全壳，希望被哄。", animal: "兔子" },
+            { text: "找人聊天，靠互动回血。", animal: "海豚" },
+            { text: "紧张失落，需要鼓励肯定。", animal: "小鹿" }
         ]},
         { q: "在一个几乎没有熟人的聚会上，你会？", options: [
-            { text: "退在角落暗中观察全局，等合适的人或时机再开口。", animal: "猫" },
-            { text: "主动破冰热情打招呼，很快成为照顾全场情绪的开心果。", animal: "狗" },
-            { text: "保持松弛随和，顺着气氛吃吃喝喝，和谁都能聊两句。", animal: "猪" },
-            { text: "觉得社交太耗能，只想找个安静角落待着或早点回家。", animal: "树懒" }
+            { text: "角落暗中观察，等时机开口。", animal: "猫" },
+            { text: "主动破冰，照顾全场情绪。", animal: "狗" },
+            { text: "松弛吃喝，和谁都能聊。", animal: "猪" },
+            { text: "社交太耗能，想找角落待着。", animal: "树懒" }
         ]},
         { q: "朋友深夜找你倾诉烦恼，你更常怎么回应？", options: [
-            { text: "安静陪伴、轻轻安抚，顺从对方节奏给足情绪安全感。", animal: "考拉" },
-            { text: "细致帮TA梳理细节和后续安排，实在不行先把物资和退路备好。", animal: "仓鼠" },
-            { text: "帮TA分析利弊、纠正逻辑，鼓励TA体面漂亮地赢回来。", animal: "天鹅" },
-            { text: "冷静听完再一针见血分析底层原因，给出理性深度的建议。", animal: "猫头鹰" }
+            { text: "安静陪伴，给足安全感。", animal: "考拉" },
+            { text: "帮理细节，备好退路。", animal: "仓鼠" },
+            { text: "分析利弊，鼓励体面赢回。", animal: "天鹅" },
+            { text: "一针见血，给理性建议。", animal: "猫头鹰" }
         ]},
-        { q: "如果有人向你借钱而你并不想借，你会？", options: [
-            { text: "不按常理迂回或记下这一笔，用聪明话术巧妙挡回去。", animal: "乌鸦" },
-            { text: "语气平静直接说明不借，不多解释，冷处理到底。", animal: "蛇" },
-            { text: "碍于规则和情面不好意思硬拒，最后可能委屈自己答应。", animal: "企鹅" },
-            { text: "平时老实但涉及原则很坚定，直接护住自己的底线和钱包。", animal: "熊" }
+        { q: "有人向你借钱而你不想借，你会？", options: [
+            { text: "用聪明话术巧妙挡回去。", animal: "乌鸦" },
+            { text: "平静直接拒绝，冷处理。", animal: "蛇" },
+            { text: "碍于情面，可能委屈答应。", animal: "企鹅" },
+            { text: "平时老实，涉及原则很坚定。", animal: "熊" }
         ]},
         { q: "遇到心动的人，你真实的反应更接近？", options: [
-            { text: "锁定目标后高效靠近，用行动与直球表达心意。", animal: "狼" },
-            { text: "心思灵动若即若离，享受试探与制造浪漫的新鲜感。", animal: "蝴蝶" },
-            { text: "表面不动声色，内心早把进退得失推演了八百遍。", animal: "狐狸" },
-            { text: "表面随性散漫，一旦被惹毛或动心，情绪暗流会悄悄缠绕对方。", animal: "水母" }
+            { text: "锁定目标，高效直球靠近。", animal: "狼" },
+            { text: "若即若离，享受浪漫试探。", animal: "蝴蝶" },
+            { text: "表面淡定，内心推演八百遍。", animal: "狐狸" },
+            { text: "表面随性，情绪暗流缠绕。", animal: "水母" }
         ]},
         { q: "面对规则和条条框框，你的态度是？", options: [
-            { text: "不想被冒犯边界，先看规则是否合理，不合理会炸毛抗拒。", animal: "刺猬" },
-            { text: "表面温顺配合，底线却清楚得很，逼急了会记仇翻旧账。", animal: "兔子" },
-            { text: "讨厌死板无聊，喜欢在规则边缘玩出花样、活跃气氛。", animal: "海豚" },
-            { text: "先观察氛围和风险，温和守分寸，不轻易越界也不轻易出头。", animal: "小鹿" }
+            { text: "不合理就炸毛抗拒。", animal: "刺猬" },
+            { text: "表面配合，逼急会翻旧账。", animal: "兔子" },
+            { text: "在规则边缘玩出花样。", animal: "海豚" },
+            { text: "先看氛围，温和守分寸。", animal: "小鹿" }
         ]},
         { q: "当有人当面言语冒犯你，你的第一反应是？", options: [
-            { text: "收起好脸色，冷冷记下，保持距离或用气场压回去。", animal: "猫" },
-            { text: "当场竖起防备，坚定护住自己人，对冒犯者毫不客气。", animal: "狗" },
-            { text: "表面懒得计较，内心觉得对方蠢，转头继续过自己的日子。", animal: "猪" },
-            { text: "懒得争辩，心里直接给这段关系按下静音和减分键。", animal: "树懒" }
+            { text: "冷脸记下，用气场压回去。", animal: "猫" },
+            { text: "当场护住自己人，不客气。", animal: "狗" },
+            { text: "懒得计较，转头过自己的。", animal: "猪" },
+            { text: "懒得争辩，心里按下静音。", animal: "树懒" }
         ]},
         { q: "如果发现有人背后议论你，你会？", options: [
-            { text: "先稳住情绪确认安全感，不主动惹事但会默默疏远。", animal: "考拉" },
-            { text: "仔细收集信息、厘清来龙去脉，提前做好防御准备。", animal: "仓鼠" },
-            { text: "暗中观察证据，找准时机优雅而致命地反击。", animal: "天鹅" },
-            { text: "先冷静剖析动机和逻辑，在夜里复盘清楚再决定如何应对。", animal: "猫头鹰" }
+            { text: "稳住情绪，默默疏远。", animal: "考拉" },
+            { text: "收集信息，提前防御。", animal: "仓鼠" },
+            { text: "找时机优雅致命反击。", animal: "天鹅" },
+            { text: "冷静复盘动机和逻辑。", animal: "猫头鹰" }
         ]},
         { q: "和人发生激烈冲突之后，你通常会？", options: [
-            { text: "记仇属性拉满，表面不闹，但会在别处让对方付出代价。", animal: "乌鸦" },
-            { text: "不吵不闹，直接冷却断联，从此把对方移出核心圈。", animal: "蛇" },
-            { text: "认死理守规则，哪怕冷战也会坚持自己认定的道理。", animal: "企鹅" },
-            { text: "平时沉稳，真被触碰逆鳞会爆发强烈力量感，逼对方给说法。", animal: "熊" }
+            { text: "记仇拉满，找机会让对方付出代价。", animal: "乌鸦" },
+            { text: "不吵不闹，直接冷却断联。", animal: "蛇" },
+            { text: "认死理，坚持自己认定的道理。", animal: "企鹅" },
+            { text: "被触逆鳞会爆发，逼对方给说法。", animal: "熊" }
         ]},
         { q: "当计划被突发情况彻底打乱，你会？", options: [
-            { text: "迅速接管局面，重新设定目标，执行力拉满解决问题。", animal: "狼" },
-            { text: "很快换个新思路和新玩法，反而在变动里找到新鲜灵感。", animal: "蝴蝶" },
-            { text: "表面稳得住，内心疯狂盘算最优退路，能绕则绕。", animal: "狐狸" },
-            { text: "容易敏感内耗，表面顺其自然，心里其实已经被波动搅乱。", animal: "水母" }
+            { text: "迅速接管，重新设定目标。", animal: "狼" },
+            { text: "换新思路，在变动里找灵感。", animal: "蝴蝶" },
+            { text: "表面稳，心里盘算最优退路。", animal: "狐狸" },
+            { text: "敏感内耗，表面顺其自然。", animal: "水母" }
         ]},
         { q: "你受委屈时最习惯怎么消化？", options: [
-            { text: "先本能防御，容易应激炸毛，需要安全空间慢慢平复。", animal: "刺猬" },
-            { text: "泪腺和情绪都很敏感，希望被坚定偏爱和温柔哄好。", animal: "兔子" },
-            { text: "找朋友互动倾诉、玩点新鲜的，用快乐冲淡不开心。", animal: "海豚" },
-            { text: "敏感又怕麻烦别人，常常自己缩起来慢慢消化，需要被温柔看见。", animal: "小鹿" }
+            { text: "本能防御炸毛，需安全空间。", animal: "刺猬" },
+            { text: "敏感想哭，要被坚定偏爱。", animal: "兔子" },
+            { text: "找朋友玩，用快乐冲淡。", animal: "海豚" },
+            { text: "自己缩起来消化，需被看见。", animal: "小鹿" }
         ]},
         { q: "看完一部很感人的电影，你的反应通常是？", options: [
-            { text: "表面克制淡定，回到独处时才悄悄释放后劲。", animal: "猫" },
-            { text: "情绪直给，跟着主角大笑或大哭，感染力极强。", animal: "狗" },
-            { text: "容易在某些朴素瞬间破防，但嘴上可能还装作云淡风轻。", animal: "猪" },
-            { text: "感动归感动，但更想瘫着放空，不费劲去过度纠结剧情。", animal: "树懒" }
+            { text: "表面淡定，独处才释放后劲。", animal: "猫" },
+            { text: "跟着大笑大哭，感染力强。", animal: "狗" },
+            { text: "朴素瞬间破防，嘴上云淡风轻。", animal: "猪" },
+            { text: "感动归感动，更想瘫着放空。", animal: "树懒" }
         ]},
         { q: "独处时，你脑子里最常盘旋什么？", options: [
-            { text: "安安静静发呆放空，只想维持熟悉舒适的节奏。", animal: "考拉" },
-            { text: "盘算库存、计划安排，或琢磨怎么把安全感准备得更足。", animal: "仓鼠" },
-            { text: "审美、体面、自我要求，以及怎样把生活过得更有质感。", animal: "天鹅" },
-            { text: "各种深层问题、逻辑推演和白天没想通的细节。", animal: "猫头鹰" }
+            { text: "安静放空，维持舒适节奏。", animal: "考拉" },
+            { text: "盘算库存和计划，备足安全感。", animal: "仓鼠" },
+            { text: "审美体面，怎样活得更有质感。", animal: "天鹅" },
+            { text: "深层问题、逻辑推演和细节。", animal: "猫头鹰" }
         ]},
         { q: "深夜突然情绪低落时，你会？", options: [
-            { text: "用独特的方式记录或观察这种情绪，不让无关的人看穿。", animal: "乌鸦" },
-            { text: "不声不响消失一会儿，自己把冷掉的情绪消化干净。", animal: "蛇" },
-            { text: "守在熟悉规则和习惯里，哪怕难过也按部就班完成该做的事。", animal: "企鹅" },
-            { text: "越想越闷，可能靠吃顿好的或闷头休息硬扛过去。", animal: "熊" }
+            { text: "独特记录情绪，不让人看穿。", animal: "乌鸦" },
+            { text: "不声不响消失，自己消化。", animal: "蛇" },
+            { text: "按部就班，完成该做的事。", animal: "企鹅" },
+            { text: "靠吃顿好的或闷头休息硬扛。", animal: "熊" }
         ]},
         { q: "对你来说，最难以忍受的状态是？", options: [
-            { text: "失去自主权、不能按自己的目标行动，被琐碎困住。", animal: "狼" },
-            { text: "被困在枯燥单调里，失去新鲜感和自由呼吸的空间。", animal: "蝴蝶" },
-            { text: "事情脱离掌控、看不清人心和局面，失去退路。", animal: "狐狸" },
-            { text: "麻烦和剧烈冲突不断袭来，安静漂浮的状态被打破。", animal: "水母" }
+            { text: "失去自主权，被琐碎困住。", animal: "狼" },
+            { text: "枯燥单调，失去新鲜和自由。", animal: "蝴蝶" },
+            { text: "事情失控，看不清人心退路。", animal: "狐狸" },
+            { text: "麻烦不断，安静漂浮被打破。", animal: "水母" }
         ]},
         { q: "你最受不了自己身上的哪一点？", options: [
-            { text: "嘴上不饶人、容易应激，其实心软又怕被伤。", animal: "刺猬" },
-            { text: "太容易受惊内耗，一点风吹草动就脑补很多。", animal: "兔子" },
-            { text: "太跳脱爱玩，有时定不下心，讨厌无聊又怕太累。", animal: "海豚" },
-            { text: "太警觉敏感，既想靠近又怕打扰，容易自己吓自己。", animal: "小鹿" }
+            { text: "嘴硬易应激，其实心软怕伤。", animal: "刺猬" },
+            { text: "太易受惊内耗，一点动静脑补很多。", animal: "兔子" },
+            { text: "太跳脱爱玩，有时定不下心。", animal: "海豚" },
+            { text: "太警觉敏感，既想靠近又怕打扰。", animal: "小鹿" }
         ]},
         { q: "打游戏或做竞赛时，你的风格更像？", options: [
-            { text: "一个人也能研究透机制，按自己的节奏稳赢。", animal: "猫" },
-            { text: "非常在意队友和配合，愿意为了集体胜利冲在前面。", animal: "狗" },
-            { text: "不执着内卷，重在体验和开心，赢不赢随缘心态稳。", animal: "猪" },
-            { text: "懒得拼手速，能省力过关绝不多花一分力气。", animal: "树懒" }
+            { text: "独自研究透机制，按节奏稳赢。", animal: "猫" },
+            { text: "很在意队友，愿为集体冲前面。", animal: "狗" },
+            { text: "重在体验开心，输赢随缘。", animal: "猪" },
+            { text: "懒得拼手速，能省力就省力。", animal: "树懒" }
         ]},
         { q: "团队里有人明显拖后腿划水，你会？", options: [
-            { text: "虽然讨厌变动，但会闷头把分内事做稳，不轻易撕破脸。", animal: "考拉" },
-            { text: "默默把漏洞补上、把任务整理好，但心里已把对方记上一笔。", animal: "仓鼠" },
-            { text: "标准很高，直接指出问题要求返工，绝不容忍敷衍邋遢。", animal: "天鹅" },
-            { text: "先冷静看清全局，把风险点记下来，必要时一针见血解决。", animal: "猫头鹰" }
+            { text: "闷头做好分内事，不撕破脸。", animal: "考拉" },
+            { text: "默默补漏洞，心里记一笔。", animal: "仓鼠" },
+            { text: "标准高，直接要求返工。", animal: "天鹅" },
+            { text: "冷静看全局，必要时一针见血。", animal: "猫头鹰" }
         ]},
         { q: "面对高风险高回报的新机会，你会？", options: [
-            { text: "先敏锐搜集信息、看透潜规则，觉得有利可图就敢出手。", animal: "乌鸦" },
-            { text: "冷静评估胜率和危险值，没有十足把握绝不轻易冒险。", animal: "蛇" },
-            { text: "更愿意遵循稳妥经验或集体选择，不轻易做冒险出头鸟。", animal: "企鹅" },
-            { text: "先看这事靠不靠谱、会不会伤及自己护着的安稳生活。", animal: "熊" }
+            { text: "敏锐搜信息，有利就敢出手。", animal: "乌鸦" },
+            { text: "冷静评估胜率，没把握不冒险。", animal: "蛇" },
+            { text: "跟随稳妥经验，不做出头鸟。", animal: "企鹅" },
+            { text: "先看是否伤及安稳生活。", animal: "熊" }
         ]},
         { q: "要你尝试一件完全没做过的事，你会？", options: [
-            { text: "当成新挑战，快速锁定做法，迎难而上直接干。", animal: "狼" },
-            { text: "好奇心爆棚，兴奋地边试边玩，享受新奇体验。", animal: "蝴蝶" },
-            { text: "先观察别人怎么做，灵活偷师，找到省力捷径再上手。", animal: "狐狸" },
-            { text: "容易犹豫退缩，怕麻烦，宁愿继续待在熟悉舒适区。", animal: "水母" }
+            { text: "当成挑战，锁定做法直接干。", animal: "狼" },
+            { text: "好奇心爆棚，兴奋边试边玩。", animal: "蝴蝶" },
+            { text: "先偷师观察，找省力捷径。", animal: "狐狸" },
+            { text: "犹豫退缩，宁愿待在舒适区。", animal: "水母" }
         ]},
         { q: "别人踩到你的雷区，你会怎么做？", options: [
-            { text: "当场炸毛或冷脸警告，让对方立刻知道你不好惹。", animal: "刺猬" },
-            { text: "表面可能愣住，心里已经受伤记仇，之后很难再原谅。", animal: "兔子" },
-            { text: "表面不翻脸，内心迅速抽离，转身去别处找乐子。", animal: "海豚" },
-            { text: "先被吓一跳或后退一步，若对方得寸进尺才会露出锋芒。", animal: "小鹿" }
+            { text: "当场炸毛或冷脸警告。", animal: "刺猬" },
+            { text: "愣住受伤记仇，很难原谅。", animal: "兔子" },
+            { text: "表面不翻脸，转身找乐子。", animal: "海豚" },
+            { text: "先退一步，得寸进尺才露锋芒。", animal: "小鹿" }
         ]},
         { q: "别人真心夸你时，你内心更接近？", options: [
-            { text: "嘴上淡定傲娇，心里其实很受用，但不会轻易表现。", animal: "猫" },
-            { text: "很容易满足，一句肯定就能高兴一整天，尾巴都要摇起来。", animal: "狗" },
-            { text: "憨憨一笑受宠若惊，觉得大家都挺友善，心态超好。", animal: "猪" },
-            { text: "表面波澜不惊，内心想的是“嗯，说得挺客观”。", animal: "树懒" }
+            { text: "嘴上淡定傲娇，心里很受用。", animal: "猫" },
+            { text: "一句肯定就能高兴一整天。", animal: "狗" },
+            { text: "憨笑受宠若惊，觉得大家都友善。", animal: "猪" },
+            { text: "波澜不惊，觉得“说得挺客观”。", animal: "树懒" }
         ]},
         { q: "陷入深度内耗时，你通常怎么走出来？", options: [
-            { text: "缩回熟悉的舒适窝里，靠稳定作息和安静陪伴回血。", animal: "考拉" },
-            { text: "找靠谱的人抱抱，或者把东西整理得有条理来获得安全感。", animal: "仓鼠" },
-            { text: "靠审美、自我要求和体面把情绪整理好，绝不允许自己狼狈。", animal: "天鹅" },
-            { text: "深夜独处，把整件事的逻辑和因果彻底想明白才算翻篇。", animal: "猫头鹰" }
+            { text: "缩回舒适窝，靠稳定陪伴回血。", animal: "考拉" },
+            { text: "找人抱抱，或整理东西获得安全感。", animal: "仓鼠" },
+            { text: "靠自我要求整理好情绪，不狼狈。", animal: "天鹅" },
+            { text: "深夜独处，把逻辑因果想透。", animal: "猫头鹰" }
         ]},
         { q: "在亲密关系里，你最不能容忍的是？", options: [
-            { text: "被欺骗、被当成傻子耍，或对方动你在乎的人。", animal: "乌鸦" },
-            { text: "边界被无视、温度忽冷忽热，忠诚被轻易背叛。", animal: "蛇" },
-            { text: "对方破坏承诺、打破既定规则，或者跟别人走得太近。", animal: "企鹅" },
-            { text: "有人触碰你的底线，打乱你保护好的安稳和秩序。", animal: "熊" }
+            { text: "被欺骗，或动你在乎的人。", animal: "乌鸦" },
+            { text: "边界被无视，忠诚被背叛。", animal: "蛇" },
+            { text: "破坏承诺规则，或和别人太近。", animal: "企鹅" },
+            { text: "触碰底线，打乱安稳秩序。", animal: "熊" }
         ]},
         { q: "突然下暴雨被困在便利店，你会？", options: [
-            { text: "既来之则安之，顺便调整计划，等雨小一点高效撤离。", animal: "狼" },
-            { text: "觉得像意外插曲，干脆买点新奇零食，在里面找点小乐趣。", animal: "蝴蝶" },
-            { text: "先观察情况、找最舒服的等待方式，顺便想好备用路线。", animal: "狐狸" },
-            { text: "无所谓地找个角落待着，随遇而安，等雨自己停。", animal: "水母" }
+            { text: "既来之则安之，调整计划高效撤离。", animal: "狼" },
+            { text: "当意外插曲，买新奇零食找乐子。", animal: "蝴蝶" },
+            { text: "观察找舒服姿势，想好备用路线。", animal: "狐狸" },
+            { text: "无所谓找角落，等雨自己停。", animal: "水母" }
         ]},
         { q: "如果明天就是世界末日，今晚你会？", options: [
-            { text: "保持最后的体面与边界，独自或只和最重要的人安静告别。", animal: "刺猬" },
-            { text: "紧紧抱住最在乎的人，把没说出口的爱和委屈都哭出来。", animal: "兔子" },
-            { text: "拉着喜欢的人去玩、去疯、去制造最后一次浪漫回忆。", animal: "海豚" },
-            { text: "找一个安静温柔的地方，静静看一场日落直到最后。", animal: "小鹿" }
+            { text: "保持体面，安静和最重要的人告别。", animal: "刺猬" },
+            { text: "紧抱最在乎的人，把爱哭出来。", animal: "兔子" },
+            { text: "拉喜欢的人去玩去疯，制造浪漫。", animal: "海豚" },
+            { text: "找安静温柔的地方，静静看日落。", animal: "小鹿" }
         ]}
     ];
 
@@ -1264,13 +1269,10 @@
 
         animalKeys.forEach((key, idx) => {
             const data = animalsDB[key];
-
-            // 水印
             const wm = document.createElement('span');
             wm.innerText = data.emoji;
             watermark.appendChild(wm);
 
-            // 动物塑图鉴网格
             const box = document.createElement('div');
             box.className = 'animal-box';
             box.innerHTML = `<span>${data.emoji}</span><span class="animal-box-name">${key}</span>`;
@@ -1280,7 +1282,6 @@
 
         renderEncyclopediaSlides();
 
-        // 兑换码回车监听
         const codeInput = document.getElementById('codeInput');
         codeInput.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') verifyCodeAndStart();
@@ -1298,7 +1299,6 @@
         window.scrollTo(0, 0);
     }
 
-    // ========== 兑换码功能 ==========
     function openCodeModal() {
         const modal = document.getElementById('codeModal');
         const input = document.getElementById('codeInput');
@@ -1325,7 +1325,6 @@
         }
     }
 
-    // ========== 完整图鉴/解析页 ==========
     function renderEncyclopediaSlides() {
         const track = document.getElementById('encTrack');
         const dots = document.getElementById('encDots');
@@ -1405,7 +1404,6 @@
         scrollToEncyclopediaSlide(next);
     }
 
-    // ========== 测试流程 ==========
     function startTest() {
         currentQIndex = 0;
         userAnswers = new Array(questions.length).fill(null);
@@ -1462,7 +1460,6 @@
         }
     }
 
-    // 计算最终结果与个性化7维分数
     function calculateResult() {
         let animalCounts = {};
         userAnswers.forEach(ans => {
@@ -1470,7 +1467,6 @@
             animalCounts[ans.animal] = (animalCounts[ans.animal] || 0) + 1;
         });
 
-        // 按出现次数降序；若并列，再按该动物默认维度总分辅助
         let sortedAnimals = Object.keys(animalCounts).sort((a, b) => {
             if (animalCounts[b] !== animalCounts[a]) return animalCounts[b] - animalCounts[a];
             const sumA = animalsDB[a].radar.reduce((x, y) => x + y, 0);
@@ -1479,7 +1475,6 @@
         });
         let mainAnimal = sortedAnimals[0] || "猫";
 
-        // 结合主动物原型与用户实际选项，计算7大维度100分制得分
         const baseRadar = animalsDB[mainAnimal].radar;
         const pickedList = userAnswers.filter(Boolean);
         const avgRadar = dimensions.map((_, idx) => {
@@ -1512,8 +1507,9 @@
         traitsRow.innerHTML = dbData.traits.map(t => `<span class="res-trait-pill">${t}</span>`).join('');
 
         document.getElementById('rQuote').innerText = dbData.quote;
+        document.getElementById('rTitle').innerText = dbData.title;
+        document.getElementById('rTag').innerText = dbData.tag;
 
-        // 核心画像改为图鉴的 1~4 条内容，不含标签
         const detailEl = document.getElementById('rDetail');
         detailEl.innerHTML = dbData.encyclopedia
             .map(item => `<div class="habit-item">${item}</div>`)
@@ -1616,10 +1612,9 @@
         });
     }
 
-    // ========== 历史记录 ==========
     function saveToHistory(mainAnimal) {
         try {
-            let history = JSON.parse(localStorage.getItem('animalTestHistory_v12') || '[]');
+            let history = JSON.parse(localStorage.getItem('animalTestHistory_v14') || '[]');
             if (!Array.isArray(history)) history = [];
             const newRecord = {
                 animal: mainAnimal,
@@ -1628,7 +1623,7 @@
             };
             history.unshift(newRecord);
             if (history.length > 10) history.pop();
-            localStorage.setItem('animalTestHistory_v12', JSON.stringify(history));
+            localStorage.setItem('animalTestHistory_v14', JSON.stringify(history));
         } catch (e) {
             console.warn('localStorage 写入失败', e);
         }
@@ -1648,7 +1643,7 @@
         const list = document.getElementById('historyList');
         let history = [];
         try {
-            history = JSON.parse(localStorage.getItem('animalTestHistory_v12') || '[]');
+            history = JSON.parse(localStorage.getItem('animalTestHistory_v14') || '[]');
             if (!Array.isArray(history)) history = [];
         } catch (e) {
             history = [];
@@ -1674,7 +1669,7 @@
     function viewHistoryDetail(index) {
         let history = [];
         try {
-            history = JSON.parse(localStorage.getItem('animalTestHistory_v12') || '[]');
+            history = JSON.parse(localStorage.getItem('animalTestHistory_v14') || '[]');
             if (!Array.isArray(history)) history = [];
         } catch (e) {
             history = [];
