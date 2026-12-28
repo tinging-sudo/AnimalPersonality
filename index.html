@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>动物塑人格测试</title>
-    <!-- 引入 ECharts（主 CDN） -->
     <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
-    <!-- 备选 CDN：主 CDN 被拦时兜底 -->
     <script>
         if (typeof echarts === 'undefined') {
             document.write('<script src="https://unpkg.com/echarts@5.4.3/dist/echarts.min.js"><\/script>');
@@ -14,10 +12,11 @@
     </script>
     <style>
         :root {
-            --bg-main: #f8f7fc;
-            --text-dark: #2c2a33;
-            --text-gray: #7a7a85;
+            --bg-main: #f6f4fc;
+            --text-dark: #2d2a38;
+            --text-gray: #7c788c;
             --purple-main: #7c69b5;
+            --purple-deep: #5b4997;
             --purple-light: #ebe6f7;
             --purple-bg: #f4f1fb;
             --border-yellow: #f2c97d;
@@ -27,232 +26,697 @@
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-        
-        body { 
+
+        body {
             background-color: var(--bg-main);
-            color: var(--text-dark); 
+            color: var(--text-dark);
             font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
-            display: flex; 
-            justify-content: center; 
+            display: flex;
+            justify-content: center;
             min-height: 100vh;
         }
 
-        .container { 
-            width: 100%; 
-            max-width: 480px; 
-            min-height: 100vh; 
-            position: relative; 
-            overflow-x: hidden; 
+        .container {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            background: var(--bg-main);
         }
-        
-        .page { 
-            display: none; 
-            padding: 20px; 
-            min-height: 100vh; 
-            animation: fadeIn 0.4s ease; 
+
+        .page {
+            display: none;
+            padding: 0 18px 32px;
+            min-height: 100vh;
+            animation: fadeIn 0.35s ease;
             width: 100%;
         }
         .page.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-        .btn { 
-            display: block; width: 100%; padding: 16px; border-radius: 30px; 
-            background: var(--purple-main); color: #fff; 
-            font-size: 16px; font-weight: bold; text-align: center; 
-            border: none; cursor: pointer; transition: all 0.3s; 
-            box-shadow: 0 4px 15px rgba(124, 105, 181, 0.2);
+        /* 顶部导航条 */
+        .top-bar {
+            margin: 0 -18px 18px;
+            height: 56px;
+            background: linear-gradient(135deg, #8c7ae6 0%, #7c69b5 100%);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            box-shadow: 0 2px 10px rgba(124, 105, 181, 0.18);
+        }
+        .history-top-btn {
+            position: absolute;
+            right: 14px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        .history-top-btn:active { transform: scale(0.94); }
+
+        .btn {
+            display: block; width: 100%; padding: 15px; border-radius: 28px;
+            background: var(--purple-main); color: #fff;
+            font-size: 16px; font-weight: bold; text-align: center;
+            border: none; cursor: pointer; transition: all 0.25s;
+            box-shadow: 0 4px 15px rgba(124, 105, 181, 0.22);
         }
         .btn:active { transform: scale(0.98); }
-        .btn-outline { background: #fff; color: var(--purple-main); border: 2px solid var(--purple-light); box-shadow: none;}
+        .btn-outline { background: #fff; color: var(--purple-main); border: 2px solid var(--purple-light); box-shadow: none; }
 
-        #startPage { display: none; flex-direction: column; align-items: center; padding-top: 40px; }
-        #startPage.active { display: flex; }
-        
-        .clock-icon {
-            position: absolute; top: 20px; right: 20px;
-            width: 44px; height: 44px; border-radius: 50%;
-            background: #fff; border: 1px solid var(--purple-light);
-            display: flex; justify-content: center; align-items: center;
-            cursor: pointer; z-index: 100; box-shadow: 0 2px 8px rgba(124, 105, 181, 0.1);
-            font-size: 20px; color: var(--purple-main);
+        /* ========== 开始页 ========== */
+        #startPage {
+            display: none;
+            flex-direction: column;
+            padding: 0 18px 40px;
+            position: relative;
         }
+        #startPage.active { display: flex; }
 
-        .main-title { font-size: 36px; font-weight: 900; margin: 20px 0 10px; letter-spacing: 2px; color: var(--text-dark);}
-        .sub-title { font-size: 16px; color: var(--text-gray); margin-bottom: 30px; letter-spacing: 1px;}
-        
-        .info-tags { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; }
-        .tag { background: var(--purple-light); color: var(--purple-main); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: bold;}
-        
-        .animal-grid { 
-            display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; 
-            margin-bottom: 40px; width: 100%; padding: 0 10px;
+        .start-hero {
+            position: relative;
+            text-align: center;
+            padding: 26px 10px 18px;
+            overflow: hidden;
+        }
+        .watermark-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.08;
+            font-size: 42px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            align-items: center;
+            justify-items: center;
+            gap: 12px;
+            transform: rotate(-8deg) scale(1.15);
+            user-select: none;
+        }
+        .main-title {
+            position: relative;
+            font-size: 32px;
+            font-weight: 900;
+            margin: 8px 0 8px;
+            letter-spacing: 1px;
+            color: #4f417c;
+        }
+        .sub-title {
+            position: relative;
+            font-size: 15px;
+            color: var(--text-gray);
+            letter-spacing: 1px;
+        }
+        .section-heading {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--purple-deep);
+            margin: 8px 0 18px;
+            letter-spacing: 1px;
+        }
+        .start-card {
+            background: #fff;
+            border-radius: 22px;
+            padding: 26px 20px 22px;
+            box-shadow: 0 8px 24px rgba(124, 105, 181, 0.08);
+            text-align: center;
+            position: relative;
+            margin-bottom: 24px;
+            border: 1px solid #f0ecfa;
+        }
+        .start-icon { font-size: 44px; margin-bottom: 8px; display: inline-block; }
+        .start-card-title { font-size: 20px; font-weight: 900; color: var(--text-dark); margin-bottom: 6px; }
+        .start-card-sub { font-size: 14px; color: var(--text-gray); margin-bottom: 18px; }
+
+        /* 动物塑图鉴卡片 */
+        .gallery-card {
+            background: #fff;
+            border-radius: 22px;
+            padding: 22px 16px 20px;
+            box-shadow: 0 8px 24px rgba(124, 105, 181, 0.08);
+            border: 1px solid #f0ecfa;
+            margin-bottom: 12px;
+        }
+        .gallery-title {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 900;
+            color: #4f417c;
+            margin-bottom: 18px;
+            letter-spacing: 1px;
+        }
+        .gallery-tip {
+            text-align: center;
+            font-size: 12px;
+            color: #9a94ad;
+            margin-bottom: 14px;
+        }
+        .animal-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
         }
         .animal-box {
-            background: #fff; border-radius: 20px; aspect-ratio: 1;
-            display: flex; justify-content: center; align-items: center;
-            font-size: 40px; box-shadow: 0 4px 12px rgba(124, 105, 181, 0.08);
+            background: #fbfaff;
+            border: 1px solid #ece7f8;
+            border-radius: 16px;
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            font-size: 30px;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s, background 0.2s;
+        }
+        .animal-box:active { transform: scale(0.95); border-color: var(--purple-main); background: var(--purple-bg); }
+        .animal-box-name {
+            font-size: 12px;
+            color: var(--text-gray);
+            font-weight: 600;
         }
 
-        #testPage { padding-top: 30px;}
-        .progress-container { width: 100%; height: 6px; background: var(--purple-light); border-radius: 3px; margin-bottom: 30px;}
+        /* ========== 完整图鉴/解析页 ========== */
+        #encyclopediaPage {
+            padding: 0 0 32px;
+            background: linear-gradient(180deg, #f3effc 0%, #f7f5fc 100%);
+        }
+        .enc-header {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            height: 54px;
+            background: linear-gradient(135deg, #8c7ae6 0%, #7c69b5 100%);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            box-shadow: 0 2px 10px rgba(124, 105, 181, 0.18);
+        }
+        .enc-back-btn {
+            background: rgba(255,255,255,0.22);
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 7px 12px;
+            border-radius: 16px;
+            cursor: pointer;
+        }
+        .enc-header-title {
+            flex: 1;
+            text-align: center;
+            font-size: 17px;
+            font-weight: 800;
+            margin-right: 58px;
+        }
+        .enc-track {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding: 18px 16px 10px;
+            gap: 14px;
+        }
+        .enc-track::-webkit-scrollbar { display: none; }
+        .enc-slide {
+            flex: 0 0 100%;
+            scroll-snap-align: center;
+            background: #fbfaff;
+            border-radius: 24px;
+            padding: 22px 20px 18px;
+            box-shadow: 0 10px 28px rgba(124, 105, 181, 0.1);
+            border: 1px solid #ebe5f8;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 530px;
+        }
+        .enc-eyebrow {
+            font-size: 12px;
+            color: var(--purple-main);
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        .enc-title {
+            font-size: 22px;
+            font-weight: 900;
+            color: #4f417c;
+            display: inline-block;
+            padding-bottom: 5px;
+            border-bottom: 3px solid #8c7ae6;
+            margin-bottom: 12px;
+        }
+        .enc-center {
+            text-align: center;
+            margin: 8px 0 16px;
+        }
+        .enc-emoji {
+            font-size: 86px;
+            line-height: 1.1;
+            margin-bottom: 6px;
+            filter: drop-shadow(0 6px 10px rgba(124, 105, 181, 0.16));
+        }
+        .enc-animal-name {
+            font-size: 32px;
+            font-weight: 900;
+            color: #4f417c;
+            letter-spacing: 2px;
+            line-height: 1.2;
+        }
+        .enc-archetype {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--purple-main);
+            margin-top: 6px;
+        }
+        .enc-quote-box {
+            background: #f3effd;
+            border-left: 5px solid var(--purple-main);
+            border-radius: 0 16px 16px 0;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+        .enc-traits {
+            font-size: 15px;
+            font-weight: 900;
+            color: #3c335c;
+            margin-bottom: 10px;
+        }
+        .enc-habit-list {
+            font-size: 14px;
+            color: #4c4562;
+            line-height: 1.72;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .enc-habit-item {
+            padding-left: 2px;
+            text-align: justify;
+        }
+        .enc-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #9a94ad;
+            padding-top: 12px;
+            border-top: 1px dashed #e5def5;
+        }
+        .enc-page-num { font-weight: 800; color: var(--purple-main); }
+        .enc-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 16px 0;
+        }
+        .enc-nav-btn {
+            padding: 9px 16px;
+            border-radius: 20px;
+            border: none;
+            background: #fff;
+            color: var(--purple-main);
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(124, 105, 181, 0.12);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .enc-nav-btn:disabled { opacity: 0.4; cursor: default; }
+        .enc-dots-wrap {
+            flex: 1;
+            overflow-x: auto;
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            scrollbar-width: none;
+            padding: 4px 0;
+        }
+        .enc-dots-wrap::-webkit-scrollbar { display: none; }
+        .enc-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #d9d1ee;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        .enc-dot.active {
+            width: 18px;
+            border-radius: 6px;
+            background: var(--purple-main);
+        }
+
+        /* ========== 测试页 ========== */
+        #testPage { padding-top: 24px; }
+        .progress-container { width: 100%; height: 6px; background: var(--purple-light); border-radius: 3px; margin-bottom: 28px;}
         .progress-bar { width: 0%; height: 100%; background: var(--purple-main); border-radius: 3px; transition: width 0.3s ease; }
-        
         .q-num { font-size: 14px; color: var(--purple-main); margin-bottom: 12px; font-weight: bold; letter-spacing: 1px;}
-        .q-text { font-size: 22px; font-weight: 900; margin-bottom: 25px; line-height: 1.5; background: #fff; padding: 24px; border-radius: 20px; box-shadow: 0 6px 20px rgba(124, 105, 181, 0.05); color: var(--text-dark);}
-        
-        .option { 
-            background: #fff; border: 2px solid transparent; 
-            padding: 20px; border-radius: 16px; margin-bottom: 15px; 
-            font-size: 16px; cursor: pointer; transition: all 0.2s; 
+        .q-text { font-size: 21px; font-weight: 900; margin-bottom: 24px; line-height: 1.5; background: #fff; padding: 22px; border-radius: 20px; box-shadow: 0 6px 20px rgba(124, 105, 181, 0.06); color: var(--text-dark);}
+        .option {
+            background: #fff; border: 2px solid transparent;
+            padding: 18px 20px; border-radius: 16px; margin-bottom: 14px;
+            font-size: 15.5px; cursor: pointer; transition: all 0.2s;
             box-shadow: 0 4px 10px rgba(0,0,0,0.03); line-height: 1.5; color: #444;
         }
         .option.selected { border-color: var(--purple-main); background: var(--purple-bg); font-weight: bold; color: var(--purple-main);}
-        
-        .action-btns { display: flex; gap: 15px; margin-top: 30px; padding-bottom: 30px;}
+        .action-btns { display: flex; gap: 14px; margin-top: 26px; padding-bottom: 30px;}
 
-        .header-center { text-align: center; margin-bottom: 25px; padding-top: 20px;}
-        .header-sub { font-size: 15px; color: var(--text-gray); margin-bottom: 10px;}
-        .big-emoji { font-size: 80px; line-height: 1; margin-bottom: 10px; display: inline-block;}
-        .animal-name { font-size: 40px; font-weight: 900; color: var(--purple-main); letter-spacing: 2px; line-height: 1.2;}
-        .badge { 
-            display: inline-block; background: var(--purple-light); color: var(--purple-main); 
-            padding: 8px 20px; border-radius: 20px; font-size: 14px; font-weight: bold; margin-top: 15px;
+        /* ========== 结果页 ========== */
+        #resultPage {
+            padding: 0 18px 40px;
+            background: linear-gradient(180deg, #f3effc 0%, #f8f7fc 260px);
         }
-
+        .res-top-banner {
+            margin: 0 -18px 18px;
+            padding: 18px 18px 22px;
+            background: linear-gradient(135deg, #8c7ae6 0%, #7c69b5 100%);
+            color: #fff;
+            text-align: center;
+            border-radius: 0 0 28px 28px;
+            position: relative;
+        }
+        .res-banner-eyebrow {
+            font-size: 13px;
+            opacity: 0.9;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        .res-emoji {
+            font-size: 78px;
+            line-height: 1;
+            display: inline-block;
+            margin-bottom: 6px;
+            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.15));
+        }
+        .res-animal-name {
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+        .res-archetype {
+            display: inline-block;
+            margin-top: 10px;
+            background: rgba(255,255,255,0.22);
+            padding: 7px 20px;
+            border-radius: 20px;
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        .res-traits-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+        .res-trait-pill {
+            background: rgba(255,255,255,0.94);
+            color: #5b4997;
+            font-size: 13px;
+            font-weight: 800;
+            padding: 5px 14px;
+            border-radius: 16px;
+        }
+        .module-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 18px;
+            font-weight: 900;
+            color: #4f417c;
+            margin: 22px 0 12px;
+        }
+        .module-title::before {
+            content: '';
+            width: 4px;
+            height: 18px;
+            border-radius: 3px;
+            background: var(--purple-main);
+        }
         .quote-card {
             background: var(--purple-bg);
-            padding: 20px 24px;
-            border-radius: 0 20px 20px 0;
-            border-left: 6px solid var(--purple-main);
-            font-size: 18px;
+            padding: 16px 20px;
+            border-radius: 0 18px 18px 0;
+            border-left: 5px solid var(--purple-main);
+            font-size: 16px;
             color: var(--purple-main);
             font-weight: bold;
             line-height: 1.6;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             font-style: italic;
         }
-
-        .result-card { 
-            background: #fff; 
-            padding: 24px; 
-            border-radius: 20px; 
-            margin-bottom: 20px; 
-            box-shadow: 0 6px 20px rgba(124, 105, 181, 0.05);
+        .result-card {
+            background: #fff;
+            padding: 20px 22px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 6px 20px rgba(124, 105, 181, 0.06);
             line-height: 1.7;
+            border: 1px solid #f0ecfa;
         }
         .card-border-yellow { border-left: 6px solid var(--border-yellow); }
         .card-border-green { border-left: 6px solid var(--border-green); }
         .card-border-pink { border-left: 6px solid var(--border-pink); }
         .card-border-purple { border-left: 6px solid var(--border-purple); }
+        .card-text { font-size: 14.5px; color: #444; line-height: 1.8; text-align: justify;}
 
-        .card-head { font-size: 18px; font-weight: 900; margin-bottom: 12px; color: #222;}
-        .card-tag { font-size: 14px; color: #666; font-weight: bold; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px dashed #eee;}
-        .card-text { font-size: 15px; color: #444; line-height: 1.8; text-align: justify;}
+        .habit-list-result {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .habit-list-result .habit-item {
+            font-size: 14.5px;
+            color: #444;
+            line-height: 1.75;
+            text-align: justify;
+        }
 
-        .radar-wrap { padding: 10px 0; display: flex; justify-content: center; align-items: center;}
+        .radar-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 18px 14px 12px;
+            margin-bottom: 16px;
+            box-shadow: 0 6px 20px rgba(124, 105, 181, 0.06);
+            border: 1px solid #f0ecfa;
+        }
         #radarChart { width: 100%; height: 340px; margin: 0 auto; }
-
-        .dim-card { 
-            background: #fff; padding: 20px 24px; border-radius: 20px; 
-            margin-bottom: 15px; box-shadow: 0 4px 15px rgba(124, 105, 181, 0.05); 
+        .dim-card {
+            background: #fff;
+            padding: 18px 20px;
+            border-radius: 18px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 15px rgba(124, 105, 181, 0.05);
+            border: 1px solid #f0ecfa;
             border-left: 6px solid var(--purple-main);
         }
-        .dim-title { font-size: 20px; font-weight: 900; color: var(--purple-main); margin-bottom: 10px;}
-        .dim-score-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px;}
-        .dim-score { font-size: 32px; font-weight: 900; color: #333;}
-        .dim-score-total { font-size: 16px; color: #999; font-weight: bold;}
-        .dim-level { background: var(--purple-bg); color: var(--purple-main); padding: 4px 12px; border-radius: 12px; font-size: 13px; font-weight: bold;}
-        
-        .bar-bg { width: 100%; height: 10px; background: #f0f0f0; border-radius: 5px; overflow: hidden; margin-bottom: 15px;}
-        .bar-fill { height: 100%; background: var(--purple-main); border-radius: 5px; transition: width 1s ease;}
-        .dim-desc { font-size: 15px; color: #555; line-height: 1.6;}
+        .dim-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+        }
+        .dim-title { font-size: 17px; font-weight: 900; color: var(--purple-deep); }
+        .dim-score-wrap { display: flex; align-items: baseline; gap: 6px; }
+        .dim-score { font-size: 24px; font-weight: 900; color: #333; }
+        .dim-score-total { font-size: 13px; color: #999; font-weight: bold; }
+        .dim-level {
+            background: var(--purple-bg);
+            color: var(--purple-main);
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .bar-bg { width: 100%; height: 10px; background: #f0eef7; border-radius: 5px; overflow: hidden; margin-bottom: 10px;}
+        .bar-fill { height: 100%; background: linear-gradient(90deg, #a99be2 0%, #7c69b5 100%); border-radius: 5px; transition: width 0.8s ease;}
+        .dim-desc { font-size: 14px; color: #555; line-height: 1.65;}
 
+        /* ========== 弹窗通用 ========== */
         .modal-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(255,255,255,0.9); backdrop-filter: blur(4px);
+            background: rgba(45, 42, 56, 0.45); backdrop-filter: blur(4px);
             display: none; justify-content: center; align-items: center; z-index: 999;
+            padding: 20px;
         }
         .modal-overlay.active { display: flex; }
         .modal-content {
-            width: 85%; max-width: 400px; background: #fff; border-radius: 20px; padding: 20px;
-            max-height: 70vh; overflow-y: auto; box-shadow: 0 10px 30px rgba(124, 105, 181, 0.15);
+            width: 100%; max-width: 380px; background: #fff; border-radius: 22px; padding: 22px;
+            max-height: 74vh; overflow-y: auto; box-shadow: 0 10px 30px rgba(124, 105, 181, 0.22);
         }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 15px;}
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #eee; padding-bottom: 14px;}
         .close-btn { background: none; border: none; font-size: 24px; cursor: pointer; color: #888; }
-        .history-item { background: var(--bg-main); padding: 15px; border-radius: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;}
-        .history-animal { font-weight: bold; font-size: 16px; color: var(--text-dark);}
+        .history-item { background: var(--bg-main); padding: 14px; border-radius: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;}
+        .history-animal { font-weight: bold; font-size: 15px; color: var(--text-dark);}
+
+        /* 兑换码弹窗 */
+        .code-modal-title {
+            font-size: 19px;
+            font-weight: 900;
+            color: var(--purple-deep);
+            text-align: center;
+            margin-bottom: 6px;
+        }
+        .code-modal-sub {
+            font-size: 13px;
+            color: var(--text-gray);
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .code-input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 2px solid #e6dff7;
+            background: #fbfaff;
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-align: center;
+            color: var(--text-dark);
+            outline: none;
+            margin-bottom: 8px;
+        }
+        .code-input:focus { border-color: var(--purple-main); }
+        .code-error {
+            color: #e05a5a;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+            min-height: 20px;
+            margin-bottom: 12px;
+        }
+        .code-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .code-actions .btn { padding: 13px; font-size: 15px; }
     </style>
 </head>
 <body>
 <div class="container">
 
+    <!-- ========== 开始页 ========== -->
     <div id="startPage" class="page active">
-        <div class="clock-icon" onclick="toggleHistoryModal()">🕒</div>
-        
-        <div class="main-title">动物塑人格测试</div>
-        <div class="sub-title">你的内在，像哪种小动物？</div>
-        
-        <div class="info-tags">
-            <span class="tag">30道题</span>
-            <span class="tag">约5分钟</span>
-            <span class="tag">20种灵魂形态</span>
+        <div class="top-bar">
+            ANIMAL PERSONA TEST
+            <div class="history-top-btn" onclick="toggleHistoryModal()" title="历史记录">🕒</div>
         </div>
-        
-        <div class="animal-grid" id="animalGrid"></div>
 
-        <button class="btn" onclick="startTest()" style="margin-bottom: 30px;">开始测试</button>
+        <div class="start-hero">
+            <div class="watermark-layer" id="watermarkLayer"></div>
+            <div class="main-title">动物塑人格测试</div>
+            <div class="sub-title">发现你的动物原型</div>
+        </div>
+
+        <div class="section-heading">开始测试</div>
+
+        <div class="start-card">
+            <div class="start-icon">⚡</div>
+            <div class="start-card-title">完整版</div>
+            <div class="start-card-sub">30题 · 约5分钟 · 20种动物原型</div>
+            <button class="btn" onclick="openCodeModal()">开始测试</button>
+        </div>
+
+        <div class="gallery-card">
+            <div class="gallery-title">动物塑图鉴</div>
+            <div class="gallery-tip">点击任意动物 Emoji 查看原型解析</div>
+            <div class="animal-grid" id="animalGrid"></div>
+        </div>
     </div>
 
+    <!-- ========== 完整图鉴/解析页 ========== -->
+    <div id="encyclopediaPage" class="page">
+        <div class="enc-header">
+            <button class="enc-back-btn" onclick="switchPage('startPage')">← 返回</button>
+            <div class="enc-header-title">动物塑解析</div>
+        </div>
+
+        <div class="enc-track" id="encTrack"></div>
+
+        <div class="enc-controls">
+            <button class="enc-nav-btn" id="encPrevBtn" onclick="moveEncyclopedia(-1)">上一张</button>
+            <div class="enc-dots-wrap" id="encDots"></div>
+            <button class="enc-nav-btn" id="encNextBtn" onclick="moveEncyclopedia(1)">下一张</button>
+        </div>
+    </div>
+
+    <!-- ========== 测试页 ========== -->
     <div id="testPage" class="page">
         <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
         <div class="q-num" id="qNum">第 1 / 30 题</div>
         <div class="q-text" id="qText">题目加载中...</div>
         <div id="optionsList"></div>
-        
+
         <div class="action-btns">
             <button class="btn btn-outline" onclick="prevQuestion()">上一题</button>
             <button class="btn" id="nextBtn" onclick="nextQuestion()">下一题</button>
         </div>
     </div>
 
+    <!-- ========== 结果页 ========== -->
     <div id="resultPage" class="page">
-        <div class="header-center">
-            <div class="header-sub">你的动物塑是</div>
-            <div class="big-emoji" id="rEmoji">🦊</div>
-            <div class="animal-name" id="rName">狐狸</div>
-            <div class="badge" id="rBadge">你是 TOP 5% 的狐狸塑</div>
+        <div class="res-top-banner">
+            <div class="res-banner-eyebrow">你的动物原型</div>
+            <div class="res-emoji" id="rEmoji">🦊</div>
+            <div class="res-animal-name" id="rName">狐狸</div>
+            <div class="res-archetype" id="rArchetype">机敏破局者</div>
+            <div class="res-traits-row" id="rTraitsRow"></div>
         </div>
-        
-        <div class="quote-card" id="rQuote">“保持神秘，是狐狸最好的保护色。”</div>
 
+        <!-- 模块1：核心画像 -->
+        <div class="module-title">核心画像</div>
+        <div class="quote-card" id="rQuote"></div>
         <div class="result-card card-border-yellow">
-            <div class="card-head" id="rTitle">表面狡猾海王 × 内心纯爱战神</div>
-            <div class="card-tag" id="rTag">【属性标签】智商MAX × 偷懒MAX</div>
-            <div class="card-text" id="rDetail">加载中...</div>
+            <div class="card-text habit-list-result" id="rDetail">加载中...</div>
         </div>
 
+        <!-- 模块2：7大性格维度分析 -->
+        <div class="module-title">性格维度分析</div>
+        <div class="radar-card">
+            <div id="radarChart"></div>
+        </div>
+        <div id="dimensionList"></div>
+
+        <!-- 模块3：职场生存法则 -->
+        <div class="module-title">职场生存法则</div>
         <div class="result-card card-border-green">
-            <div class="card-head">💼 职场生存法则</div>
             <div class="card-text" id="rWork">加载中...</div>
         </div>
-        
+
+        <!-- 模块4：恋爱雷达 -->
+        <div class="module-title">恋爱雷达</div>
         <div class="result-card card-border-pink">
-            <div class="card-head">❤️ 恋爱雷达</div>
             <div class="card-text" id="rLove">加载中...</div>
         </div>
 
-        <div class="result-card card-border-purple">
-            <div class="card-head" style="text-align: center; color: var(--purple-main); font-size: 22px; margin-bottom: 0;">性格维度分析</div>
-            <div class="radar-wrap">
-                <div id="radarChart"></div>
-            </div>
-        </div>
-
-        <div id="dimensionList" style="margin-bottom: 30px;"></div>
-
-        <button class="btn" onclick="location.reload()" style="margin-bottom: 30px;">重新测试</button>
+        <button class="btn" onclick="location.reload()" style="margin-top: 12px;">重新测试</button>
     </div>
 
+    <!-- 历史记录弹窗 -->
     <div class="modal-overlay" id="historyModal">
         <div class="modal-content">
             <div class="modal-header">
@@ -263,252 +727,685 @@
         </div>
     </div>
 
+    <!-- 兑换码弹窗 -->
+    <div class="modal-overlay" id="codeModal">
+        <div class="modal-content">
+            <div class="code-modal-title">请输入兑换码</div>
+            <div class="code-modal-sub">输入兑换码后即可开启 30 题人格测试</div>
+            <input type="text" id="codeInput" class="code-input" placeholder="请输入兑换码" autocomplete="off">
+            <div class="code-error" id="codeError"></div>
+            <div class="code-actions">
+                <button class="btn btn-outline" onclick="closeCodeModal()">取消</button>
+                <button class="btn" onclick="verifyCodeAndStart()">确认开启</button>
+            </div>
+        </div>
+    </div>
+
 </div>
 
 <script>
+    const dimensions = ["支配性", "审美性", "安全感", "灵活性", "社交性", "服从性", "力量感"];
+
+    // 20种动物数据：radar 对应 [支配性, 审美性, 安全感, 灵活性, 社交性, 服从性, 力量感]
     const animalsDB = {
-        "猫": { emoji: "🐱", radar: [6, 2, 5, 4, 3, 6], quote: "“高冷只是保护色，内心其实在疯狂求抱抱。”", title: "表面高冷独立 × 内心极度缺爱", tag: "【属性标签】高边界MAX × 傲娇MAX", desc: "你像猫一样，有着极高的边界感，不喜欢被打扰。表面总是维持着优雅和骄傲，甚至有点傲娇，但在你信任的人面前，你会卸下防备，展露极度粘人的一面。你极度需要私人空间，太黏糊会让你窒息。", work: "表面靠谱好员工，内心只想下班。遇到甩锅，你能优雅且不失礼貌地怼回去。", love: "极度需要私人空间，太黏糊会让你窒息。但一旦认定，就会暗戳戳地吃醋。" },
-        "狗": { emoji: "🐶", radar: [2, 6, 2, 6, 4, 3], quote: "“只要你对我好一点点，我就恨不得把全世界都给你。”", title: "表面热情讨好 × 内心内耗敏感", tag: "【属性标签】低边界MAX × 忠诚度MAX", desc: "你像狗一样，是团队里提供极高情绪价值的开心果。你热情、直球，忠诚度极高，甚至有点讨好型人格。你总是习惯性地照顾别人的感受，但这也让你极其容易受委屈，常常在深夜里因为别人的一句话而内耗。", work: "团队里的老好人，谁找你帮忙都答应，讨好型人格发作。但心里会因为别人的一句话内耗半天。", love: "直球战神，恨不得24小时贴贴。提供极高的情绪价值，极度忠诚，但也容易在感情里受伤。" },
-        "兔子": { emoji: "🐰", radar: [4, 3, 6, 6, 2, 6], quote: "“惹急了，兔子也是会咬人的哦。”", title: "表面软萌易受惊 × 内心暴躁记仇", tag: "【属性标签】敏感MAX × 报复心MAX", desc: "你像兔子一样，外表软萌无害。你极度缺乏安全感，容易脑补出一部虐恋剧，非常需要伴侣极其坚定的偏爱。但别小看你，你的忍痛力极强，而且有一个隐形的记仇小本本，逼急了不仅会咬人，还会疯狂翻旧账。", work: "表面唯唯诺诺，实际心里已经骂了一万遍。逼急了不仅咬人，还会在心里的小本本上疯狂记仇。", love: "极度缺乏安全感，容易脑补出一部虐恋剧。需要伴侣极其坚定的偏爱，一旦受伤很难哄好。" },
-        "猪": { emoji: "🐷", radar: [4, 4, 3, 2, 1, 2], quote: "“能者多劳，但我只想干饭。”", title: "表面随性佛系 × 内心人间清醒", tag: "【属性标签】抗压MAX × 食欲MAX", desc: "你像猪一样，情绪稳定得让人嫉妒。你随性、佛系，看似什么都不争，其实比谁都活得通透。你有着极强的抗压能力，遇到困难吃顿好的就能解决。只要给够你好吃的，一切好商量。", work: "职场摸鱼王者，看似什么都不争，其实比谁都看得清。主打一个能者多劳，但我只想干饭，抗压能力一流。", love: "情绪稳定器，很少无理取闹。只要给够好吃的，一切好商量，是极其佛系的伴侣。" },
-        "仓鼠": { emoji: "🐹", radar: [5, 2, 5, 5, 6, 4], quote: "“看着满满当当的存货，才有安全感。”", title: "表面勤奋秩序 × 内心重度焦虑", tag: "【属性标签】囤积癖MAX × 领地意识MAX", desc: "你像仓鼠一样，是极其靠谱的执行者。你喜欢把一切安排得井井有条，安全感来自于物质的堆积和充足的准备。你有点强迫症，极度讨厌别人动自己的东西，一旦计划被打乱，就会陷入焦虑。", work: "最靠谱的执行者，喜欢把一切安排得井井有条。极度讨厌别人动自己的东西，一乱就会陷入焦虑。", love: "喜欢照顾人，安全感来自物质的堆积。看到喜欢的人就想疯狂投喂，囤满整个冰箱。" },
-        "狐狸": { emoji: "🦊", radar: [5, 6, 4, 5, 6, 6], quote: "“看透一切的智者，其实是个纯爱战神。”", title: "表面狡猾机灵 × 内心纯爱战神", tag: "【属性标签】逃避型MAX × 智商MAX", desc: "你像狐狸一样，是个解决问题的高手，总能找到捷径。你看起来很聪明，甚至有点像海王/海后，遇到麻烦第一反应是逃避。但那只是你的伪装，一旦遇到真正降伏你的人，你会变成极度深情的纯爱战神。", work: "解决问题的高手，总能找到捷径。最讨厌笨人，遇到麻烦事第一反应是逃避，但表面还是能和所有人保持和气。", love: "看透一切的智者，很难真正交心。但一旦遇上真正降伏自己的人，会变成极度深情的纯爱战神。" },
-        "蛇": { emoji: "🐍", radar: [6, 1, 6, 4, 6, 5], quote: "“平时不咬人，但不代表我没毒。”", title: "表面潜伏危险 × 内心渴望温暖", tag: "【属性标签】腹黑MAX × 占有欲MAX", desc: "你像蛇一样，平时话不多，但绝对是个狠角色。你不惹事，但也绝不怕事，最擅长冷处理和蛰伏。你在感情里极度专一且护短，占有欲极强，掌控欲满分，是个危险又迷人的存在。", work: "平时话不多，但绝对是个狠角色。不惹事但绝不怕事，最擅长冷处理，一旦出手就是致命一击。", love: "极度专一且护短，占有欲极强。不喜欢在社交软件上秀恩爱，但现实中掌控欲极强，危险又迷人。" },
-        "狼": { emoji: "🐺", radar: [6, 3, 6, 5, 6, 4], quote: "“如果你懂我，我就为你对抗全世界。”", title: "表面孤傲野性 × 内心渴望群居", tag: "【属性标签】极度忠诚MAX × 慕强MAX", desc: "你像狼一样，目标导向，效率极高。你有点孤傲，讨厌拖后腿的队友，喜欢单打独斗。但如果你遇到了真正合拍的团队或伴侣，你的忠诚度会爆表，护短程度令人发指，会为了你爱的人对抗全世界。", work: "目标导向型，效率极高。讨厌拖后腿的队友，喜欢单打独斗，但也极其珍惜能并肩作战的合拍团队。", love: "极度忠诚，讲究精神契合。如果你懂TA，TA会为你对抗全世界，是极其护短的伴侣。" },
-        "熊": { emoji: "🐻", radar: [5, 3, 4, 3, 5, 3], quote: "“别惹我，我力气很大，而且起床气重。”", title: "表面憨厚力量 × 内心暴躁护食", tag: "【属性标签】冬眠周期MAX × 武力值MAX", desc: "你像熊一样，看起来老实巴交，其实心里门儿清。你做事非常靠谱，给人一种强烈的安全感。但你也有自己的雷区，比如在你睡觉或吃饭的时候惹你，你暴躁起来力量感十足，没人敢惹。", work: "看起来老实巴交，其实心里门儿清。关键时刻非常靠谱，力量感极强，但千万别在TA睡觉或吃饭时惹TA。", love: "非常具有安全感。虽然不够浪漫，但总会用实际行动证明爱你，比如带你吃顿好的，护食但也护你。" },
-        "海豚": { emoji: "🐬", radar: [2, 6, 2, 4, 5, 4], quote: "“无趣的灵魂千篇一律，有趣的我在恶作剧。”", title: "表面活泼交际 × 内心戏弄乐子人", tag: "【属性标签】共情力MAX × 恶作剧MAX", desc: "你像海豚一样，高智商且极其擅长交际，是团队里的润滑剂。你讨厌无聊，总能想出一些新奇的创意，偶尔还会搞点恶作剧戏弄大家。你很懂浪漫，但也容易让人觉得抓不住你。", work: "团队里的润滑剂，情商极高。讨厌无聊和枯燥，总能想出一些新奇的创意，偶尔喜欢恶作剧戏弄同事。", love: "非常懂得制造浪漫，但也容易让人觉得抓不住。需要伴侣能跟上你的节奏，一起玩耍。" },
-        "水母": { emoji: "🪼", radar: [4, 2, 6, 6, 2, 6], quote: "“看着软趴趴，其实全是毒刺。”", title: "表面透明柔弱 × 内心有毒漂浮", tag: "【属性标签】随波逐流MAX × 暗中蛰人MAX", desc: "你像水母一样，看着人畜无害，其实防备心极重。你平时随波逐流，极度敏感，容易内耗。但一旦被惹毛，你的反击会让人措手不及。你是个隐形的狠角色，需要极其细腻的呵护。", work: "看着人畜无害，其实防备心极重。平时随波逐流，一旦被惹毛，反击会让你措手不及，是个隐形的狠角色。", love: "极度敏感，内耗第一名。表面不说，内心已经把你折腾了千百遍。需要极其细腻的呵护，否则会被你的毒刺伤到。" },
-        "企鹅": { emoji: "🐧", radar: [3, 5, 3, 5, 6, 2], quote: "“认死理，是我对这个世界最大的深情。”", title: "表面笨拙抗冻 × 内心极度专一", tag: "【属性标签】排队强迫症MAX × 认死理MAX", desc: "你像企鹅一样，遵守规则，团队意识极强。你做事按部就班，虽然不够灵活，但在自己的领域里非常执着可靠。你对待感情极度专一，认死理，一旦认定一个人，就会一直走下去，绝不动摇。", work: "遵守规则，团队意识极强。虽然不够灵活，但在自己的领域里非常执着可靠，有着极强的抗压和抗冻能力。", love: "认死理，忠诚度极高。一旦认定一个人，就会一直走下去，绝不动摇，是个极其专一的伴侣。" },
-        "猫头鹰": { emoji: "🦉", radar: [6, 1, 4, 5, 6, 5], quote: "“白天是清澈的愚蠢，深夜是智慧的神。”", title: "表面智慧深思 × 内心古怪夜行", tag: "【属性标签】夜间清醒MAX × 洞察力MAX", desc: "你像猫头鹰一样，是个夜间脑暴达人。你逻辑严密，洞察力强，看起来很聪明，但偶尔也会犯点小迷糊，展现出清澈愚蠢的一面。你非常慢热，遇到喜欢的人反而会疯狂分析。", work: "夜间脑暴达人，逻辑严密，洞察力强。虽然看起来什么都知道，但偶尔也会犯点小迷糊，是个古怪的智者。", love: "非常慢热，遇到喜欢的人反而会疯狂分析。需要伴侣有极大的耐心去打开你的心，接受你的古怪。" },
-        "天鹅": { emoji: "🦢", radar: [5, 4, 6, 4, 6, 6], quote: "“哪怕内心崩溃，我也要保持优雅地怼你。”", title: "表面优雅高傲 × 内心暴躁洁癖", tag: "【属性标签】战斗力MAX × 死鸭子嘴硬MAX", desc: "你像天鹅一样，凡事追求完美，有洁癖，极度讨厌邋遢。你表面优雅高贵，但其实骨子里是个暴躁老铁。一旦被惹毛，战斗力爆表。哪怕再喜欢一个人，你也绝不先低头，死鸭子嘴硬第一名。", work: "凡事追求完美，极度讨厌邋遢的人和事。即使内心已经崩溃，表面也要保持体面和优雅，惹急了也会咬人。", love: "哪怕再喜欢，也绝对不先低头。死鸭子嘴硬，心里极度渴望被偏爱，嘴上却说着无所谓。" },
-        "乌鸦": { emoji: "🐦‍⬛", radar: [5, 4, 4, 5, 6, 5], quote: "“别把聪明不当回事，我可是会记仇的。”", title: "表面厄运恶作剧 × 内心聪明护短", tag: "【属性标签】收集癖MAX × 记仇MAX", desc: "你像乌鸦一样，不按常理出牌，总能找到别人发现不了的机会。你有点收集癖，喜欢收集各种信息。你聪明绝顶，但也非常记仇，而且极其护短，一旦有人欺负你在乎的人，你会用恶作剧折腾死对方。", work: "不按常理出牌，总能找到别人发现不了的机会。喜欢收集各种信息，偶尔搞点恶作剧，是团队里的黑马。", love: "看似不着调，其实很专一且护短。一旦喜欢上，就会把对方当成自己最珍贵的宝藏，绝不允许别人欺负。" },
-        "蝴蝶": { emoji: "🦋", radar: [3, 5, 3, 6, 3, 4], quote: "“不要试图困住我，我只属于我自己。”", title: "表面花心变装 × 内心渴望自由", tag: "【属性标签】向往自由MAX × 极度社恐MAX", desc: "你像蝴蝶一样，心思跳跃，创意无限。你极度渴望新鲜感和自由，讨厌无聊的重复工作。如果一段关系让你觉得无趣或受限，你会毫不犹豫地飞走，但其实你内心很怕受伤害，渴望真正的自由。", work: "心思跳跃，创意无限。讨厌无聊的重复工作，极度渴望新鲜感，是个百变的职场精灵。", love: "极度需要新鲜感和自由，如果对方让你感到无聊或受限，你就会飞走。其实内心很怕受伤害，渴望真正的自由。" },
-        "树懒": { emoji: "🦥", radar: [5, 2, 1, 2, 1, 2], quote: "“急什么？地球又不会爆炸。”", title: "表面极慢懒散 × 内心重度拖延", tag: "【属性标签】反射弧MAX × 省电模式MAX", desc: "你像树懒一样，有着自己独有的慢节奏。能坐着绝不站着，不到最后一刻绝对不干。你不是不会，只是纯粹懒得动。你不喜欢剧烈的冲突，随遇而安，最适合你的伴侣是能包容你 0.5 倍速生活的人。", work: "能坐着绝不站着，不到最后一刻绝对不干。其实不是不会，就是纯粹懒得动，有着自己独有的慢节奏。", love: "超级佛系，随遇而安。不喜欢剧烈的冲突，最适合你的伴侣是能包容你慢节奏、不急不躁的人。" },
-        "刺猬": { emoji: "🦔", radar: [5, 2, 6, 6, 3, 6], quote: "“只要你不碰我，我其实很温柔。”", title: "表面防备竖刺 × 内心柔软应激", tag: "【属性标签】防御力MAX × 敏感度MAX", desc: "你像刺猬一样，防御心极强，最怕被批评。一旦遇到危险或应激，你的第一反应就是竖起全身的刺，把人推开。但这只是为了保护你极其柔软的内心。你需要一个非常有耐心的人，慢慢抚平你的刺。", work: "防御心极强，最怕被批评。一旦遇到危险或应激，第一反应就是竖起全身的刺，其实内心极其柔软。", love: "极其敏感多疑，容易把小事放大。需要伴侣有极大的耐心，慢慢软化你的刺，给你足够的安全感。" },
-        "考拉": { emoji: "🐨", radar: [6, 2, 2, 5, 4, 4], quote: "“我只想挂在你身上，做你的专属挂件。”", title: "表面嗜睡呆萌 × 内心暴躁认主", tag: "【属性标签】睡眠时长MAX × 挂件MAX", desc: "你像考拉一样，大部分时间都在省电模式。你安静、顺从，但极其讨厌改变。一旦习惯了某种流程，就不想再被打扰。在感情里，你极其粘人，恨不得长在伴侣身上，只要你认定了一个人，就绝对不会背叛。", work: "安静、顺从，但极其讨厌改变。一旦习惯了某种流程，就不想再被打扰，大部分时间都在省电模式。", love: "极其粘人，恨不得长在伴侣身上当挂件。缺乏安全感，但只要认定你，就绝对不会背叛，偶尔会暴躁吃醋。" },
-        "小鹿": { emoji: "🦌", radar: [5, 3, 6, 5, 4, 4], quote: "“一点风吹草动，我就会退回森林。”", title: "表面警惕胆小 × 内心温婉清澈", tag: "【属性标签】警觉性MAX × 易受惊MAX", desc: "你像小鹿一样，细心敏感，能察觉到别人注意不到的细节。你极度容易紧张，需要鼓励和肯定。在感情里，你很容易患得患失，一点点风吹草动都会让你退缩，你渴望被极其温柔地对待。", work: "细心且敏感，能察觉到别人注意不到的细节。但极度容易紧张，需要鼓励和肯定，是个清澈的打工人。", love: "在感情里很容易患得患失。需要被极其温柔地对待，一点点风吹草动都会让你退缩，但内心极其温婉。" }
+        "猫": {
+            emoji: "🐱", archetype: "傲娇边界者", traits: ["嘴硬心软", "高边界", "暗中观察"],
+            radar: [65, 80, 45, 75, 40, 20, 55],
+            quote: "“嘴上说着不需要谁，尾巴却悄悄勾住了你的衣角。”",
+            desc: "你像猫一样，傲娇是本能，喜欢却很少直白说出口。看似高冷独立，其实一直在暗中观察你的一举一动；领地意识极强，讨厌被强行打扰，却会在信任的人面前翻出肚皮。",
+            work: "表面靠谱好员工，内心只想准点下班。遇到甩锅，你能优雅又不失礼貌地怼回去。",
+            love: "独处与依恋反复横跳，看似难以取悦，其实一点小温暖就能收买；爱你时你是全世界。",
+            encyclopedia: [
+                "1. 傲娇嘴硬，喜欢又不说清，只会在放松时用眼神或小动作轻轻勾引你。",
+                "2. 看似高冷独立，其实暗中观察你的一举一动；领地意识极强，讨厌别人动自己的东西。",
+                "3. 白天慵懒随性，夜晚精神更活跃；不讨好、不迎合，有自己的一套生活哲学。",
+                "4. 享受孤独也享受陪伴，在独处与依恋间横跳；平时难取悦，一点真诚温暖就能收买。"
+            ]
+        },
+        "狗": {
+            emoji: "🐶", archetype: "热忱陪伴者", traits: ["忠诚直给", "高共情", "保护欲强"],
+            radar: [35, 40, 60, 60, 90, 85, 55],
+            quote: "“你只要给我一点点回应，我就会守在你一回头就能看见的地方。”",
+            desc: "你像狗一样，热情直给、忠诚刻在骨子里，认定了就绝不轻易改变。对外人警惕，对自己人却毫无保留地护着；一点夸奖就能高兴一整天，但也怕被丢下。",
+            work: "团队里的气氛担当和老好人，谁找你帮忙都不忍心拒绝，但深夜也容易因一句话内耗。",
+            love: "爱是直球与陪伴，占有欲藏在“不许你喜欢别的狗”里；记性很好，你随口说的话都当真。",
+            encyclopedia: [
+                "1. 忠诚刻在骨子里，认定你便不轻易改变；热情洋溢，爱意要大声说、用力表现。",
+                "2. 容易满足，你的一点夸奖就能高兴一整天；情绪直给，开心摇尾巴、难过耷拉耳朵。",
+                "3. 保护欲超强，在你面前乖顺，对外人高度警惕；占有欲表现为不允许你喜欢别人。",
+                "4. 记性很好，你随口说的话都会当真；需要很多安全感，爱就是你在哪守在哪。"
+            ]
+        },
+        "兔子": {
+            emoji: "🐰", archetype: "外柔内刚者", traits: ["温顺柔软", "听觉敏锐", "逼急咬人"],
+            radar: [25, 65, 25, 60, 55, 70, 35],
+            quote: "“看起来柔软好欺负，被逼急了也会红着眼咬住不松口。”",
+            desc: "你像兔子一样，温顺柔软、泪腺发达，对气氛和情绪变化极度敏锐。内心渴望被坚定偏爱，又怕成为别人的负担；看似柔弱，其实韧性惊人，逼急了会当场翻旧账。",
+            work: "表面温和配合，心里什么都听得真切；不喜欢冲突，但底线被踩到会突然爆发。",
+            love: "需要坚定承诺与实打实的安全感；容易心软，也容易受惊，需要被温柔而明确地接住。",
+            encyclopedia: [
+                "1. 胆小敏感、泪腺发达，一点动静就想躲回自己的小窝；听觉敏锐，情话与敷衍都听得真切。",
+                "2. 温顺柔软、容易心软，但被逼急了咬人很疼且不松口；看似柔弱可欺，其实韧性惊人。",
+                "3. 喜欢囤积东西和承诺，安全感来自充足准备；渴望被保护，又怕成为别人的负担。",
+                "4. 平时乖巧，脾气上来时也会摔碗跺脚；需要伴侣给出极其坚定的偏爱。"
+            ]
+        },
+        "猪": {
+            emoji: "🐷", archetype: "松弛生活家", traits: ["随性通透", "高抗压", "干饭第一"],
+            radar: [35, 50, 85, 45, 75, 60, 60],
+            quote: "“天塌下来先吃饱再说，清醒的人从不拿焦虑惩罚自己。”",
+            desc: "你像小猪一样，情绪稳定得让人羡慕，看似随性不争，其实比谁都活得通透。遇到难题吃顿好的就能回血，只要不触碰底线，一切好商量。",
+            work: "职场松弛派，看似什么都不争，其实心里门儿清；能者多劳，但主打一个先照顾好自己。",
+            love: "情绪稳定器，很少无理取闹；对伴侣包容度高，愿意一起把日子过得热气腾腾。",
+            encyclopedia: [
+                "1. 情绪稳定、松弛随性，不轻易卷入无意义的争执；看似佛系，其实活得非常通透。",
+                "2. 抗压能力一流，遇到烦心事一顿美食或一场好觉就能回血；食欲与幸福感直接挂钩。",
+                "3. 心里有杆秤，不属于自己的不抢，但该护住的安稳绝不放手。",
+                "4. 相处起来没有压迫感，是朋友和伴侣身边难得的情绪稳定器。"
+            ]
+        },
+        "仓鼠": {
+            emoji: "🐹", archetype: "秩序囤积者", traits: ["细致靠谱", "重秩序", "囤货安全感"],
+            radar: [45, 55, 40, 50, 55, 78, 42],
+            quote: "“把喜欢的东西满满当当囤在身边，才有对抗世界的底气。”",
+            desc: "你像仓鼠一样，勤奋细致，是极靠谱的执行者。喜欢把一切安排得井井有条，安全感来自充足准备和满满库存；一旦秩序被打乱，就会明显焦虑。",
+            work: "最让人放心的执行者，计划清楚、进度可控；讨厌别人动自己的东西或临时改流程。",
+            love: "喜欢照顾人，看到在意的人就想疯狂投喂；安全感来自实实在在的陪伴与准备。",
+            encyclopedia: [
+                "1. 勤奋有秩序，习惯提前准备、反复确认；看到满满当当的存货才会安心。",
+                "2. 领地意识与物品归属感强，极度讨厌别人随便动自己的东西。",
+                "3. 是团队里最靠谱的执行者，细节控、责任感强，但计划被打乱时容易焦虑。",
+                "4. 在关系里偏向实际付出，喜欢通过投喂、整理和照顾表达爱意。"
+            ]
+        },
+        "狐狸": {
+            emoji: "🦊", archetype: "机敏破局者", traits: ["聪明狡黠", "洞察人心", "纯爱内核"],
+            radar: [78, 82, 48, 90, 82, 22, 65],
+            quote: "“千年的道行，最后往往败给一个毫无防备的真诚拥抱。”",
+            desc: "你像狐狸一样，灵气与聪明天成，擅长洞察人心、灵活应变。边界感看似模糊，其实算得很清；爱玩暧昧与试探，可内心极其害怕自己不够特别，反复确认自己是不是唯一。",
+            work: "解决问题的高手，总能找到捷径；最烦笨人和死板流程，遇到麻烦表面稳得住，心里已在盘算退路。",
+            love: "看似多情，实则深情都藏在层层算计之下；一旦遇到真正降伏你的人，会变成纯爱战神。",
+            encyclopedia: [
+                "1. 聪明狡黠、灵动自知，总能用小聪明达成目的；对人心与人性有极强的洞察力。",
+                "2. 爱玩暧昧与试探，但内心其实极度渴望成为唯一；越在乎越会反复验证自己是否特别。",
+                "3. 是军师型人才，记仇且懂得进退；大部分原则都能灵活应变，求生与体面排在前列。",
+                "4. 逃跑都像一场华丽演出，但真正动心后又笨拙可爱；千年道行常败给一个真诚拥抱。"
+            ]
+        },
+        "蛇": {
+            emoji: "🐍", archetype: "冷感掌控者", traits: ["神秘慵懒", "一击致命", "独占欲强"],
+            radar: [86, 75, 45, 68, 28, 15, 88],
+            quote: "“看似慵懒冷淡，靠近时才知道什么是令人窒息的缠绕。”",
+            desc: "你像蛇一样，神秘慵懒、体温偏低，自带危险又迷人的距离感。平时话不多，却耐心十足，擅长静静等待时机；一旦锁定，就会以温柔缠绕的方式彻底占有。",
+            work: "平时省力蛰伏，关键时刻一击致命；不惹事也绝不怕事，最擅长冷静处理麻烦。",
+            love: "独占欲与护短属性极强，爱是窒息般的拥抱；外冷内热，认定之后会反复给出执着与安全感。",
+            encyclopedia: [
+                "1. 神秘慵懒、耐心顶级，习惯静静等待你自行靠近；平时省力，掠食时追求一击致命。",
+                "2. 敏锐感知你的每丝情绪变化；美丽且危险，越是艳丽的表象下越有锋利底线。",
+                "3. 独占欲极强，爱是温柔的缠绕与不容分享的拥抱；外冷内冷的外壳下藏着极深执着。",
+                "4. 心思像蛇行般难捉摸，却总能让人莫名读懂意图；一旦认定，会在冷与热之间反复确认爱意。"
+            ]
+        },
+        "狼": {
+            emoji: "🐺", archetype: "孤傲掠食者", traits: ["目标感强", "外冷内热", "极护短"],
+            radar: [92, 52, 60, 65, 42, 25, 92],
+            quote: "“生来孤傲难驯，却愿意为你一个人收起所有爪牙。”",
+            desc: "你像狼一样，孤傲独立、执行力极强，锁定目标后不动声色地靠近。对外冷硬强势，却把温柔留给唯一被允许进入领地的人；野性难驯，但护短到极致。",
+            work: "目标导向、效率极高；讨厌拖后腿的队友，喜欢单打独斗，也珍惜真正能并肩作战的伙伴。",
+            love: "占有欲写在本能里，享受追逐也享受征服；爱你会标记你，也会为你对抗全世界。",
+            encyclopedia: [
+                "1. 孤傲且领地意识强，偏爱表现在你是唯一允许进入的例外；执行力超强，锁目标就安静靠近。",
+                "2. 耐心十足，强大独立，却愿意为真正认可的人收起爪牙；外冷内热，温柔是专属特权。",
+                "3. 直觉敏锐，能察觉细微情绪变化；占有欲与保护欲极强，有时甚至浓烈到让人招架不住。",
+                "4. 野性难驯，享受追逐与征服的过程；精神契合比表面浪漫更重要。"
+            ]
+        },
+        "熊": {
+            emoji: "🐻", archetype: "沉稳庇护者", traits: ["敦厚靠谱", "力量感强", "护食护短"],
+            radar: [70, 35, 75, 30, 40, 45, 95],
+            quote: "“平时老实好说话，但千万别碰我护着的人和刚端上桌的饭。”",
+            desc: "你像熊一样，看似敦厚老实，其实心里门儿清。关键时刻极靠谱，能给人强烈的安全感；平时不爱计较，但睡觉和吃饭时被打扰，起床气与力量感会瞬间拉满。",
+            work: "低调务实，关键时刻最扛事；不喜欢花哨口号，看重实际结果与安稳秩序。",
+            love: "不够浪漫却非常有安全感，习惯用行动证明爱：带你吃顿好的，也把你护在身后。",
+            encyclopedia: [
+                "1. 外表憨厚温和，内心却有清晰主见；平时老实巴交，关键时刻最可靠。",
+                "2. 力量感与庇护感强，能扛事、能兜底，是身边人的定海神针。",
+                "3. 有自己的雷区，尤其护食、重睡眠；被贸然打扰时暴躁值会直线上升。",
+                "4. 不擅长花哨表达，更习惯用实际照顾和保护证明在乎。"
+            ]
+        },
+        "海豚": {
+            emoji: "🐬", archetype: "灵动乐子人", traits: ["高情商", "浪漫制造", "爱恶作剧"],
+            radar: [50, 72, 65, 86, 95, 45, 55],
+            quote: "“灵魂太无趣，所以总想在正经世界里偷偷制造一点浪漫。”",
+            desc: "你像海豚一样，高智商且极擅长社交，是人群里的润滑剂。讨厌无聊，总能想出新鲜创意和浪漫点子，偶尔还爱搞点恶作剧戏弄大家，但需要能跟上你节奏的人。",
+            work: "团队气氛与沟通担当，情商在线；最怕枯燥重复，适合创意、沟通和需要灵感的角色。",
+            love: "很懂制造浪漫与情绪价值，但也容易让人觉得抓不住；需要伴侣陪你一起玩、一起疯。",
+            encyclopedia: [
+                "1. 聪明灵动、情商极高，天生擅长破冰与连接人群，是气氛润滑剂。",
+                "2. 讨厌枯燥和重复，脑子里总有新奇点子，偶尔爱搞点无伤大雅的恶作剧。",
+                "3. 浪漫感知力强，擅长给关系制造惊喜和轻松感。",
+                "4. 需要能跟上自己节奏的伙伴，既怕无聊，也怕被过度束缚。"
+            ]
+        },
+        "水母": {
+            emoji: "🪼", archetype: "透明防御者", traits: ["柔软敏感", "随波逐流", "暗藏毒刺"],
+            radar: [32, 82, 25, 80, 40, 48, 35],
+            quote: "“透明得好像没有脾气，其实每一根触须都藏着底线。”",
+            desc: "你像水母一样，看起来人畜无害、随波逐流，其实防备心极重。平时极度敏感、容易内耗；一旦被惹毛，反击会让人措手不及，是温柔的隐形狠角色。",
+            work: "表面温和好说话，实际边界清晰；平时不显山露水，一旦被逼急会突然亮出毒刺。",
+            love: "极度细腻敏感，表面不说，内心已反复演练千百遍；需要极其温柔稳定的呵护。",
+            encyclopedia: [
+                "1. 外表透明柔软、随波逐流，其实对环境和情绪变化极度敏感。",
+                "2. 内心戏很多，容易在没有恶意的小事里反复内耗。",
+                "3. 防备心重，平时不轻易亮底牌；一旦被触碰底线，反击会出人意料。",
+                "4. 需要细腻且稳定的关系，才能安心舒展触须、放下戒备。"
+            ]
+        },
+        "企鹅": {
+            emoji: "🐧", archetype: "执着守诺者", traits: ["守序", "认死理", "长情专一"],
+            radar: [55, 58, 70, 35, 65, 82, 55],
+            quote: "“认准一条路、一个人，再冷的风雪我也陪你站到底。”",
+            desc: "你像企鹅一样，遵守规则、团队意识强，做事按部就班。虽然不够灵活，却在认定的领域里极其可靠；对待感情认死理，一旦认定就会一直走下去。",
+            work: "重视规范与流程，责任心强、抗压耐寒；交给你的事会一板一眼做到位。",
+            love: "忠诚度极高，不玩花哨套路；一旦认定一个人，就会用长期陪伴证明深情。",
+            encyclopedia: [
+                "1. 遵守规则、重视集体秩序，做事按部就班，是团队里稳定可靠的存在。",
+                "2. 认死理、重承诺，不轻易改变方向；在认定的领域里执着且有韧性。",
+                "3. 抗压与抗冻能力极强，面对长期考验反而更能扛。",
+                "4. 感情里专一长情，认准一个人就会一直并肩走下去。"
+            ]
+        },
+        "猫头鹰": {
+            emoji: "🦉", archetype: "深夜思辨者", traits: ["洞察力强", "逻辑严密", "慢热夜行"],
+            radar: [65, 75, 60, 45, 30, 50, 65],
+            quote: "“白天把情绪藏进羽毛里，深夜才把灵魂摊开清醒思考。”",
+            desc: "你像猫头鹰一样，是夜间脑暴达人，逻辑严密、洞察力强。看起来很聪明，偶尔却会犯点小迷糊；非常慢热，遇到喜欢的人反而会疯狂分析。",
+            work: "擅长深度思考与独立判断，夜间灵感最旺盛；不喜欢无效社交，更看重逻辑和事实。",
+            love: "慢热谨慎，越在乎越容易反复推演；需要耐心的人慢慢走近，并接纳你的古怪与清醒。",
+            encyclopedia: [
+                "1. 夜间脑暴达人，独处时思路最清晰；逻辑严密，洞察力强，擅长看透底层原因。",
+                "2. 白天偶尔呈现清澈的小迷糊，形成“智者也有反差萌”的古怪感。",
+                "3. 慢热、重边界，不轻易向人敞开内心；喜欢先观察再下结论。",
+                "4. 遇到心动对象时反而会疯狂分析，需要耐心与智性共鸣。"
+            ]
+        },
+        "天鹅": {
+            emoji: "🦢", archetype: "优雅完美者", traits: ["追求完美", "洁癖体面", "死鸭子嘴硬"],
+            radar: [75, 95, 55, 50, 60, 30, 72],
+            quote: "“就算心里已经兵荒马乱，表面也要优雅体面地赢回一局。”",
+            desc: "你像天鹅一样，对美感与体面近乎苛刻，讨厌邋遢和敷衍。表面优雅高贵，骨子里却很有战斗力；哪怕内心崩溃也要维持体面，喜欢一个人却绝不先低头。",
+            work: "凡事追求高标准，讨厌混乱低效；即使情绪波动，也会先稳住场面把问题解决漂亮。",
+            love: "嘴硬心软第一名，渴望被偏爱却总说无所谓；需要懂你骄傲背后的柔软。",
+            encyclopedia: [
+                "1. 审美与体面要求极高，有精神洁癖，极度讨厌邋遢、敷衍和失序。",
+                "2. 表面优雅从容，其实胜负欲与战斗力都不弱；惹急了会优雅但锋利地反击。",
+                "3. 死鸭子嘴硬，哪怕内心已经破防，表面也要维持云淡风轻。",
+                "4. 感情里渴望被坚定偏爱，却极难先低头，需要对方读懂骄傲后的柔软。"
+            ]
+        },
+        "乌鸦": {
+            emoji: "🐦‍⬛", archetype: "暗夜洞察者", traits: ["反骨聪明", "信息收集", "强记仇"],
+            radar: [72, 60, 50, 85, 55, 22, 72],
+            quote: "“聪明和记仇我都占，别随便欺负我在乎的人。”",
+            desc: "你像乌鸦一样，思维跳脱、不按常理出牌，总能发现别人忽略的机会。有收集信息与物件的癖好，聪明且记仇，对自己人却极其护短。",
+            work: "不走寻常路的黑马，擅长找信息差与奇招；表面随性，关键时刻一鸣惊人。",
+            love: "看似不着调，其实非常专一护短；一旦把你当成珍宝，就不允许任何人欺负。",
+            encyclopedia: [
+                "1. 思维跳脱、不按常理出牌，总能发现别人看不到的信息与机会。",
+                "2. 有收集癖与好奇心，聪明敏锐，偶尔带点恶作剧式的反骨。",
+                "3. 记仇能力一流，但对真正认可的人极其护短，会替对方出头。",
+                "4. 外表看似散漫，其实界限分明，不轻易交付真心。"
+            ]
+        },
+        "蝴蝶": {
+            emoji: "🦋", archetype: "自由漫游者", traits: ["灵动创意", "向往自由", "怕被束缚"],
+            radar: [30, 95, 35, 95, 75, 32, 25],
+            quote: "“别试图把风关进笼子，我只会停在愿意欣赏我的春天。”",
+            desc: "你像蝴蝶一样，心思跳跃、创意无限，对美与新鲜感有天然渴望。讨厌重复无聊和任何束缚；看似花心轻盈，其实内心很怕受伤，只渴望真正自由的停留。",
+            work: "百变创意精灵，灵感型选手；重复枯燥会迅速耗尽你的热情，需要空间和新鲜挑战。",
+            love: "需要自由与浪漫并存，一旦感到受限或无趣就会飞走；真正想要的，是能欣赏你又不困住你的人。",
+            encyclopedia: [
+                "1. 心思跳跃、创意满满，对美感、新鲜体验和自由空间有强烈需求。",
+                "2. 讨厌无聊重复与强行束缚，环境一旦沉闷就会迅速失去能量。",
+                "3. 看似轻盈花心，其实内心敏感怕受伤，不轻易为谁停留。",
+                "4. 需要能欣赏你变化、又能给足空间与安全感的伴侣。"
+            ]
+        },
+        "树懒": {
+            emoji: "🦥", archetype: "低耗慢活者", traits: ["0.5倍速", "省电模式", "随遇而安"],
+            radar: [20, 40, 75, 15, 35, 50, 30],
+            quote: "“地球又不会跑，按自己的0.5倍速活，才不算辜负今天。”",
+            desc: "你像树懒一样，拥有独属于自己的慢节奏。能坐着绝不站着，不到最后一刻不启动；不是不会，只是不想浪费能量。讨厌剧烈冲突，随遇而安，需要能包容你慢拍子的人。",
+            work: "低耗能反内卷选手，看似拖延，其实有自己的节奏；一旦真正上心也能稳稳完成。",
+            love: "超级佛系，不喜欢翻来覆去的拉扯；最合适的是不急不躁、愿意等你慢慢靠近的伴侣。",
+            encyclopedia: [
+                "1. 拥有稳定的0.5倍速生活节奏，能省电绝不乱动，反射弧偏长。",
+                "2. 不到最后一刻不轻易启动，不是没能力，而是不想被无意义的事消耗。",
+                "3. 不喜欢剧烈冲突和过度社交，随遇而安，对安稳舒适格外看重。",
+                "4. 适合与情绪稳定、节奏不催促的人长期相处。"
+            ]
+        },
+        "刺猬": {
+            emoji: "🦔", archetype: "应激防御者", traits: ["满身尖刺", "极度心软", "怕被批评"],
+            radar: [55, 50, 20, 40, 30, 20, 60],
+            quote: "“满身尖刺不是为了伤人，只是还没确认你是否足够安全。”",
+            desc: "你像刺猬一样，防御心极强，最怕被批评或突然冒犯。一旦感到危险就本能竖起全身的刺，把靠近的人推开；但尖刺之下，是极其柔软且容易心软的内核。",
+            work: "警觉性高，对否定和甩锅反应很大；嘴硬带刺只是自保，其实非常需要被尊重与认可。",
+            love: "敏感多疑、容易把小事放大；需要极有耐心的人慢慢靠近，给你稳定不越界的安全感。",
+            encyclopedia: [
+                "1. 防御机制极强，遇到压力或批评会立刻竖起尖刺，把真实情绪藏到最里面。",
+                "2. 看似不好惹，其实内心非常柔软，容易心软，也很怕自己真的伤到在乎的人。",
+                "3. 对环境变化和他人态度高度敏感，需要明确边界与安全空间。",
+                "4. 最适合你的关系是：耐心、不强迫、能让你一步步放下戒备的人。"
+            ]
+        },
+        "考拉": {
+            emoji: "🐨", archetype: "安心依附者", traits: ["嗜睡温顺", "讨厌改变", "粘人挂件"],
+            radar: [25, 55, 45, 20, 45, 78, 35],
+            quote: "“不想改变什么，只想安静地挂在你身上做完这一场梦。”",
+            desc: "你像考拉一样，大部分时间处于温和省电模式。安静顺从、讨厌改变，一旦习惯某种流程就不想被打扰；在感情里极其粘人，认定了就会像挂件一样依赖且忠诚。",
+            work: "按部就班、安静配合，最怕流程反复变动；熟悉后很稳定，但需要自己的省电缓冲时间。",
+            love: "极度依恋、恨不得长在伴侣身上；缺乏安全感时容易吃醋，但认定后几乎不会背叛。",
+            encyclopedia: [
+                "1. 大部分时间待在省电模式，安静温和、嗜睡，不喜欢被突然打扰。",
+                "2. 极其讨厌改变，一旦习惯某个人或某种流程，就会产生强烈依赖。",
+                "3. 感情里是粘人挂件型，缺乏安全感但极度忠诚，偶尔会因为不安而暴躁吃醋。",
+                "4. 适合稳定、耐心、愿意给足回应与陪伴的关系。"
+            ]
+        },
+        "小鹿": {
+            emoji: "🦌", archetype: "温柔感知者", traits: ["敏锐温和", "易受惊", "有分寸"],
+            radar: [30, 80, 30, 65, 50, 65, 40],
+            quote: "“林间一点风吹草动我就退回三步，但你的温柔能让我重新走近。”",
+            desc: "你像林间的小鹿，先感受气氛，再决定靠近的距离。细节、善意与安静会让你舒展，常能察觉别人没说出口的需要；温柔不等于没立场，保留节奏是你照顾关系的方式。",
+            work: "细心敏锐，能看到别人忽略的细节；容易紧张，需要鼓励与肯定才能发挥得更好。",
+            love: "容易患得患失，一点风吹草动就想退回森林；需要被极其温柔且坚定地对待。",
+            encyclopedia: [
+                "1. 你像林间的鹿，先感受气氛，再决定靠近的距离；对细节与善意极其敏感。",
+                "2. 细节、善意与安静会让你舒展，你常能察觉别人没说出口的需要。",
+                "3. 温柔不等于没有立场，保留自己的节奏，是你照顾关系的另一种方式。",
+                "4. 容易受惊退缩，但遇到真正耐心温柔的人，会鼓起勇气重新走近。"
+            ]
+        }
     };
 
+    // 30道平衡题目：每题4个不同动物，20种动物每种恰好出现6次
     const questions = [
-        { q: "忙碌了一周，周五晚上你的理想状态是：", options: [
-            { text: "找个角落瘫着，锁上门，谁发消息都不想回。", animal: "猫" },
-            { text: "约上朋友去吃顿大餐，热情地和每个人打招呼。", animal: "狗" },
-            { text: "彻底放弃思考，在床上躺平刷手机，一动不动。", animal: "猪" },
-            { text: "能躺着绝不坐着，以0.5倍速度度过这一晚。", animal: "树懒" }
+        { q: "忙碌了一周，周五晚上你最想怎么过？", options: [
+            { text: "锁起房门窝在角落，谁的消息都不想回，先给自己充电。", animal: "猫" },
+            { text: "约上好友聚餐热闹一下，和喜欢的人待在一起最回血。", animal: "狗" },
+            { text: "彻底放空瘫在床上刷手机，什么正事都不想，先躺平再说。", animal: "猪" },
+            { text: "把节奏调到0.5倍速，能躺着绝不坐着，慢悠悠耗完这一晚。", animal: "树懒" }
         ]},
-        { q: "如果给你一个完全不用社交的周末，你会：", options: [
-            { text: "窝在沙发里抱着抱枕，沉浸在自己的小世界中。", animal: "考拉" },
-            { text: "一边收拾房间，一边把冰箱塞满，看着满满当当就很安心。", animal: "仓鼠" },
-            { text: "收拾打扮一下，就算一个人在家也要保持精致。", animal: "天鹅" },
-            { text: "白天昏睡，一到深夜大脑就极度活跃，灵感爆发。", animal: "猫头鹰" }
+        { q: "如果拥有一个完全不用社交的周末，你会怎么安排？", options: [
+            { text: "抱着抱枕窝在沙发里，安安静静待在自己的小世界。", animal: "考拉" },
+            { text: "一边整理房间一边把冰箱塞满，囤得满满当当才安心。", animal: "仓鼠" },
+            { text: "就算不出门也要把自己收拾得精致体面，保持仪式感。", animal: "天鹅" },
+            { text: "白天补觉，一到深夜大脑彻底清醒，灵感与思绪全冒出来。", animal: "猫头鹰" }
         ]},
-        { q: "你的房间/办公桌平时是什么状态？", options: [
-            { text: "东西超多，看似杂乱但乱中有序，闭着眼都能摸到。", animal: "乌鸦" },
-            { text: "极简风，东西很少，主要是懒得去整理。", animal: "蛇" },
-            { text: "干净整洁，极其有条理，一旦乱了我会抓狂。", animal: "企鹅" },
-            { text: "各种囤积物，零食和日用品塞得满满的，有备无患。", animal: "熊" }
+        { q: "你的房间或办公桌通常是什么状态？", options: [
+            { text: "东西很多看似杂乱却乱中有序，每样物品都有独特位置。", animal: "乌鸦" },
+            { text: "极简冷淡风，东西少而精，主要是懒得花精力去摆弄。", animal: "蛇" },
+            { text: "井井有条、规则明确，一旦别人弄乱就会浑身不自在。", animal: "企鹅" },
+            { text: "囤货感十足，零食、日用品和备用物塞得满满当当才踏实。", animal: "熊" }
         ]},
-        { q: "面对一项下周才交的任务，你的真实进度是：", options: [
-            { text: "立刻列好计划，目标明确地按部就班推进。", animal: "狼" },
-            { text: "先玩个痛快，不到最后一刻绝对不动手。", animal: "蝴蝶" },
-            { text: "时不时做一点，但很容易被新鲜事物吸引走神。", animal: "狐狸" },
-            { text: "极端拖延，焦虑到死线前一晚才爆发赶工。", animal: "水母" }
+        { q: "面对下周才截止的任务，你真实的推进方式更像？", options: [
+            { text: "立刻拆解目标、列出节点，高效按计划稳步推进。", animal: "狼" },
+            { text: "心思容易被新鲜事物勾走，前期边玩边找灵感，后期爆发。", animal: "蝴蝶" },
+            { text: "聪明地找捷径，时不时做一点，绝不在没必要的地方死磕。", animal: "狐狸" },
+            { text: "拖延到临界点才被焦虑推着行动，表面随波逐流内心慌得很。", animal: "水母" }
         ]},
-        { q: "当你感到极度疲惫时，你的防御机制是：", options: [
-            { text: "脾气变得极其暴躁，一点就着，浑身带刺。", animal: "刺猬" },
-            { text: "安静地切断所有联系，长时间不理人。", animal: "兔子" },
-            { text: "去找朋友玩耍，靠人际互动来给自己充电。", animal: "海豚" },
-            { text: "疯狂进食，用美食慰藉自己。", animal: "小鹿" }
+        { q: "当你极度疲惫或压力爆表时，第一防御反应是？", options: [
+            { text: "瞬间竖起浑身的刺，脾气变冲，谁碰谁倒霉。", animal: "刺猬" },
+            { text: "敏感易受惊，缩回安全壳里切断联系，希望有人哄又怕被打扰。", animal: "兔子" },
+            { text: "找人聊天互动、听点有趣的事，靠人际能量把自己带出低气压。", animal: "海豚" },
+            { text: "对风吹草动格外警觉，容易紧张失落，需要温和的鼓励和肯定。", animal: "小鹿" }
         ]},
-        { q: "在一个全是陌生人的聚会上，你通常会：", options: [
-            { text: "躲在角落暗中观察，等别人主动来搭话。", animal: "猫" },
-            { text: "主动破冰，迅速融入，成为气氛担当。", animal: "狗" },
-            { text: "随时观察现场氛围，调整言行，和谁都能聊两句。", animal: "猪" },
-            { text: "极其紧张，局促不安，害怕被注意，只想溜走。", animal: "树懒" }
+        { q: "在一个几乎没有熟人的聚会上，你会？", options: [
+            { text: "退在角落暗中观察全局，等合适的人或时机再开口。", animal: "猫" },
+            { text: "主动破冰热情打招呼，很快成为照顾全场情绪的开心果。", animal: "狗" },
+            { text: "保持松弛随和，顺着气氛吃吃喝喝，和谁都能聊两句。", animal: "猪" },
+            { text: "觉得社交太耗能，只想找个安静角落待着或早点回家。", animal: "树懒" }
         ]},
-        { q: "朋友找你倾诉烦恼，你的第一反应是：", options: [
-            { text: "静静听着，偶尔给点建议，理智且靠谱。", animal: "考拉" },
-            { text: "跟着一起义愤填膺，疯狂给抱抱和情绪价值。", animal: "仓鼠" },
-            { text: "帮TA分析利弊，甚至出谋划策教TA怎么报复。", animal: "天鹅" },
-            { text: "给予极致包容，像大海一样接纳TA的所有负能量。", animal: "猫头鹰" }
+        { q: "朋友深夜找你倾诉烦恼，你更常怎么回应？", options: [
+            { text: "安静陪伴、轻轻安抚，顺从对方节奏给足情绪安全感。", animal: "考拉" },
+            { text: "细致帮TA梳理细节和后续安排，实在不行先把物资和退路备好。", animal: "仓鼠" },
+            { text: "帮TA分析利弊、纠正逻辑，鼓励TA体面漂亮地赢回来。", animal: "天鹅" },
+            { text: "冷静听完再一针见血分析底层原因，给出理性深度的建议。", animal: "猫头鹰" }
         ]},
-        { q: "如果有人找你借一笔钱，你不想借，你会：", options: [
-            { text: "直接说“不行”，拒绝得干脆利落。", animal: "乌鸦" },
-            { text: "编个看似合理的借口，保全双方体面。", animal: "蛇" },
-            { text: "不好意思拒绝，犹犹豫豫最后委屈自己借了。", animal: "企鹅" },
-            { text: "默默远离这个人，冷处理，假装没看见消息。", animal: "熊" }
+        { q: "如果有人向你借钱而你并不想借，你会？", options: [
+            { text: "不按常理迂回或记下这一笔，用聪明话术巧妙挡回去。", animal: "乌鸦" },
+            { text: "语气平静直接说明不借，不多解释，冷处理到底。", animal: "蛇" },
+            { text: "碍于规则和情面不好意思硬拒，最后可能委屈自己答应。", animal: "企鹅" },
+            { text: "平时老实但涉及原则很坚定，直接护住自己的底线和钱包。", animal: "熊" }
         ]},
-        { q: "遇到喜欢的人，你的真实反应是：", options: [
-            { text: "直球出击，热情似火，有什么说什么。", animal: "狼" },
-            { text: "保持高冷，暗中试探和拉扯，绝不先低头。", animal: "蝴蝶" },
-            { text: "表面不动声色，内心已经演完了一部连续剧。", animal: "狐狸" },
-            { text: "恨不得24小时挂在你身上，极度粘人。", animal: "水母" }
+        { q: "遇到心动的人，你真实的反应更接近？", options: [
+            { text: "锁定目标后高效靠近，用行动与直球表达心意。", animal: "狼" },
+            { text: "心思灵动若即若离，享受试探与制造浪漫的新鲜感。", animal: "蝴蝶" },
+            { text: "表面不动声色，内心早把进退得失推演了八百遍。", animal: "狐狸" },
+            { text: "表面随性散漫，一旦被惹毛或动心，情绪暗流会悄悄缠绕对方。", animal: "水母" }
         ]},
-        { q: "你对待规则的态度是：", options: [
-            { text: "尊重规则，喜欢在规则内把事情做到极致。", animal: "刺猬" },
-            { text: "规则就是用来打破的，总能找到漏洞。", animal: "兔子" },
-            { text: "看心情，开心了就遵守，不开心就捣乱。", animal: "海豚" },
-            { text: "随大流，只要不惹麻烦，我随便怎么都行。", animal: "小鹿" }
+        { q: "面对规则和条条框框，你的态度是？", options: [
+            { text: "不想被冒犯边界，先看规则是否合理，不合理会炸毛抗拒。", animal: "刺猬" },
+            { text: "表面温顺配合，底线却清楚得很，逼急了会记仇翻旧账。", animal: "兔子" },
+            { text: "讨厌死板无聊，喜欢在规则边缘玩出花样、活跃气氛。", animal: "海豚" },
+            { text: "先观察氛围和风险，温和守分寸，不轻易越界也不轻易出头。", animal: "小鹿" }
         ]},
-        { q: "当有人当面用言语冒犯你，你的第一反应是：", options: [
-            { text: "当场发飙怼回去，甚至想动手。", animal: "猫" },
-            { text: "立刻竖起浑身的刺，开启防御模式。", animal: "狗" },
-            { text: "表面愣住，内心极度受伤，甚至想哭。", animal: "猪" },
-            { text: "表面微笑，内心已经默默记仇。", animal: "树懒" }
+        { q: "当有人当面言语冒犯你，你的第一反应是？", options: [
+            { text: "收起好脸色，冷冷记下，保持距离或用气场压回去。", animal: "猫" },
+            { text: "当场竖起防备，坚定护住自己人，对冒犯者毫不客气。", animal: "狗" },
+            { text: "表面懒得计较，内心觉得对方蠢，转头继续过自己的日子。", animal: "猪" },
+            { text: "懒得争辩，心里直接给这段关系按下静音和减分键。", animal: "树懒" }
         ]},
-        { q: "如果发现有人在你背后说坏话，你会：", options: [
-            { text: "直接冲过去当面质问，把话说清楚。", animal: "考拉" },
-            { text: "翻个白眼，觉得对方是个傻子，懒得理。", animal: "仓鼠" },
-            { text: "暗中收集证据，关键时刻狠狠反击。", animal: "天鹅" },
-            { text: "躲在被窝里难过，陷入内耗，怀疑是不是自己不好。", animal: "猫头鹰" }
+        { q: "如果发现有人背后议论你，你会？", options: [
+            { text: "先稳住情绪确认安全感，不主动惹事但会默默疏远。", animal: "考拉" },
+            { text: "仔细收集信息、厘清来龙去脉，提前做好防御准备。", animal: "仓鼠" },
+            { text: "暗中观察证据，找准时机优雅而致命地反击。", animal: "天鹅" },
+            { text: "先冷静剖析动机和逻辑，在夜里复盘清楚再决定如何应对。", animal: "猫头鹰" }
         ]},
-        { q: "和别人发生剧烈争吵后，你会：", options: [
-            { text: "吵完就完了，只要对方给台阶，就能和好。", animal: "乌鸦" },
-            { text: "表面不计较，但这件事心里会记很久很久。", animal: "蛇" },
-            { text: "哭着跑开，觉得全世界都在欺负自己。", animal: "企鹅" },
-            { text: "必须让对方彻底认错，否则没完没了。", animal: "熊" }
+        { q: "和人发生激烈冲突之后，你通常会？", options: [
+            { text: "记仇属性拉满，表面不闹，但会在别处让对方付出代价。", animal: "乌鸦" },
+            { text: "不吵不闹，直接冷却断联，从此把对方移出核心圈。", animal: "蛇" },
+            { text: "认死理守规则，哪怕冷战也会坚持自己认定的道理。", animal: "企鹅" },
+            { text: "平时沉稳，真被触碰逆鳞会爆发强烈力量感，逼对方给说法。", animal: "熊" }
         ]},
-        { q: "当你的计划被突发情况彻底打乱时，你会：", options: [
-            { text: "迅速掌控局面，马上重新规划。", animal: "狼" },
-            { text: "表面稳如老狗，内心其实慌乱，强撑着。", animal: "蝴蝶" },
-            { text: "极度烦躁，第一反应是先逃避一下再说。", animal: "狐狸" },
-            { text: "觉得无所谓，干脆摆烂。", animal: "水母" }
+        { q: "当计划被突发情况彻底打乱，你会？", options: [
+            { text: "迅速接管局面，重新设定目标，执行力拉满解决问题。", animal: "狼" },
+            { text: "很快换个新思路和新玩法，反而在变动里找到新鲜灵感。", animal: "蝴蝶" },
+            { text: "表面稳得住，内心疯狂盘算最优退路，能绕则绕。", animal: "狐狸" },
+            { text: "容易敏感内耗，表面顺其自然，心里其实已经被波动搅乱。", animal: "水母" }
         ]},
-        { q: "遇到委屈时，你最习惯怎么发泄？", options: [
-            { text: "化悲愤为力量，去运动或疯狂搞事业。", animal: "刺猬" },
-            { text: "找朋友疯狂吐槽，大吐苦水。", animal: "兔子" },
-            { text: "假装什么都没发生，其实已经快碎了。", animal: "海豚" },
-            { text: "把所有难过都憋在心里，自己慢慢消化。", animal: "小鹿" }
+        { q: "你受委屈时最习惯怎么消化？", options: [
+            { text: "先本能防御，容易应激炸毛，需要安全空间慢慢平复。", animal: "刺猬" },
+            { text: "泪腺和情绪都很敏感，希望被坚定偏爱和温柔哄好。", animal: "兔子" },
+            { text: "找朋友互动倾诉、玩点新鲜的，用快乐冲淡不开心。", animal: "海豚" },
+            { text: "敏感又怕麻烦别人，常常自己缩起来慢慢消化，需要被温柔看见。", animal: "小鹿" }
         ]},
-        { q: "看一部感人的电影，你的反应通常是：", options: [
-            { text: "深受触动，眼泪在打转，久久不能平复。", animal: "猫" },
-            { text: "跟着主角大哭大笑，情绪完全外放。", animal: "狗" },
-            { text: "表面平静甚至吐槽剧情，内心其实已经破防。", animal: "猪" },
-            { text: "分析逻辑和拍摄手法，觉得没啥好哭的。", animal: "树懒" }
+        { q: "看完一部很感人的电影，你的反应通常是？", options: [
+            { text: "表面克制淡定，回到独处时才悄悄释放后劲。", animal: "猫" },
+            { text: "情绪直给，跟着主角大笑或大哭，感染力极强。", animal: "狗" },
+            { text: "容易在某些朴素瞬间破防，但嘴上可能还装作云淡风轻。", animal: "猪" },
+            { text: "感动归感动，但更想瘫着放空，不费劲去过度纠结剧情。", animal: "树懒" }
         ]},
-        { q: "你脑子平时最爱想些什么？", options: [
-            { text: "各种严谨的计划、未解之谜和底层逻辑。", animal: "考拉" },
-            { text: "没用但好玩的冷知识，或者脑洞大开的恶作剧。", animal: "仓鼠" },
-            { text: "今天吃啥、去哪玩、怎么让自己开心。", animal: "天鹅" },
-            { text: "警惕周围的风险，以及如何保护自己。", animal: "猫头鹰" }
+        { q: "独处时，你脑子里最常盘旋什么？", options: [
+            { text: "安安静静发呆放空，只想维持熟悉舒适的节奏。", animal: "考拉" },
+            { text: "盘算库存、计划安排，或琢磨怎么把安全感准备得更足。", animal: "仓鼠" },
+            { text: "审美、体面、自我要求，以及怎样把生活过得更有质感。", animal: "天鹅" },
+            { text: "各种深层问题、逻辑推演和白天没想通的细节。", animal: "猫头鹰" }
         ]},
-        { q: "在深夜突然emo的时候，你会：", options: [
-            { text: "发一条仅自己可见的伤感朋友圈。", animal: "乌鸦" },
-            { text: "给好朋友发大段语音，或者打电话倾诉。", animal: "蛇" },
-            { text: "躲在被子里默默流泪，第二天当没事发生。", animal: "企鹅" },
-            { text: "越想越气，甚至想爬起来把卫生打扫了。", animal: "熊" }
+        { q: "深夜突然情绪低落时，你会？", options: [
+            { text: "用独特的方式记录或观察这种情绪，不让无关的人看穿。", animal: "乌鸦" },
+            { text: "不声不响消失一会儿，自己把冷掉的情绪消化干净。", animal: "蛇" },
+            { text: "守在熟悉规则和习惯里，哪怕难过也按部就班完成该做的事。", animal: "企鹅" },
+            { text: "越想越闷，可能靠吃顿好的或闷头休息硬扛过去。", animal: "熊" }
         ]},
-        { q: "在你看来，最可怕的情绪是？", options: [
-            { text: "孤独，身边没有人陪。", animal: "狼" },
-            { text: "被困住，失去自由。", animal: "蝴蝶" },
-            { text: "失控，事情超出自己的掌控。", animal: "狐狸" },
-            { text: "麻烦，讨厌任何多余的节外生枝。", animal: "水母" }
+        { q: "对你来说，最难以忍受的状态是？", options: [
+            { text: "失去自主权、不能按自己的目标行动，被琐碎困住。", animal: "狼" },
+            { text: "被困在枯燥单调里，失去新鲜感和自由呼吸的空间。", animal: "蝴蝶" },
+            { text: "事情脱离掌控、看不清人心和局面，失去退路。", animal: "狐狸" },
+            { text: "麻烦和剧烈冲突不断袭来，安静漂浮的状态被打破。", animal: "水母" }
         ]},
         { q: "你最受不了自己身上的哪一点？", options: [
-            { text: "总是太心软，太容易应激。", animal: "刺猬" },
-            { text: "总是太敏感，容易受惊内耗。", animal: "兔子" },
-            { text: "总是太跳脱，缺乏定性。", animal: "海豚" },
-            { text: "总是太胆小，死要面子活受罪。", animal: "小鹿" }
+            { text: "嘴上不饶人、容易应激，其实心软又怕被伤。", animal: "刺猬" },
+            { text: "太容易受惊内耗，一点风吹草动就脑补很多。", animal: "兔子" },
+            { text: "太跳脱爱玩，有时定不下心，讨厌无聊又怕太累。", animal: "海豚" },
+            { text: "太警觉敏感，既想靠近又怕打扰，容易自己吓自己。", animal: "小鹿" }
         ]},
-        { q: "打游戏或者考试时，你的策略是：", options: [
-            { text: "仔细研究规则，追求极致的最高分。", animal: "猫" },
-            { text: "不走寻常路，专门寻找偏门玩法。", animal: "狗" },
-            { text: "靠人际配合和沟通合作取胜。", animal: "猪" },
-            { text: "找准对手弱点，一击致命，不废话。", animal: "树懒" }
+        { q: "打游戏或做竞赛时，你的风格更像？", options: [
+            { text: "一个人也能研究透机制，按自己的节奏稳赢。", animal: "猫" },
+            { text: "非常在意队友和配合，愿意为了集体胜利冲在前面。", animal: "狗" },
+            { text: "不执着内卷，重在体验和开心，赢不赢随缘心态稳。", animal: "猪" },
+            { text: "懒得拼手速，能省力过关绝不多花一分力气。", animal: "树懒" }
         ]},
-        { q: "如果团队里有人疯狂划水，你会：", options: [
-            { text: "直接当众指出，绝不留情面。", animal: "考拉" },
-            { text: "默默把活全干了，但心里已经把TA拉黑。", animal: "仓鼠" },
-            { text: "敢怒不敢言，自己偷偷哭。", animal: "天鹅" },
-            { text: "用高情商的方式，四两拨千斤地把活推回给TA。", animal: "猫头鹰" }
+        { q: "团队里有人明显拖后腿划水，你会？", options: [
+            { text: "虽然讨厌变动，但会闷头把分内事做稳，不轻易撕破脸。", animal: "考拉" },
+            { text: "默默把漏洞补上、把任务整理好，但心里已把对方记上一笔。", animal: "仓鼠" },
+            { text: "标准很高，直接指出问题要求返工，绝不容忍敷衍邋遢。", animal: "天鹅" },
+            { text: "先冷静看清全局，把风险点记下来，必要时一针见血解决。", animal: "猫头鹰" }
         ]},
-        { q: "面对一个能赚大钱但风险极高的机会，你会：", options: [
-            { text: "干了，风险越大收益越大。", animal: "乌鸦" },
-            { text: "理智分析，算一下成功概率再决定。", animal: "蛇" },
-            { text: "看看别人怎么选，稳妥跟风。", animal: "企鹅" },
-            { text: "算了，太折腾了，还是待着舒服。", animal: "熊" }
+        { q: "面对高风险高回报的新机会，你会？", options: [
+            { text: "先敏锐搜集信息、看透潜规则，觉得有利可图就敢出手。", animal: "乌鸦" },
+            { text: "冷静评估胜率和危险值，没有十足把握绝不轻易冒险。", animal: "蛇" },
+            { text: "更愿意遵循稳妥经验或集体选择，不轻易做冒险出头鸟。", animal: "企鹅" },
+            { text: "先看这事靠不靠谱、会不会伤及自己护着的安稳生活。", animal: "熊" }
         ]},
-        { q: "如果要你做一件你完全没做过的事，你会：", options: [
-            { text: "极度兴奋，立刻开始摸索尝试。", animal: "狼" },
-            { text: "先看别人怎么做，模仿学习，快速适应。", animal: "蝴蝶" },
-            { text: "极度抗拒，怕做不好，想退缩逃避。", animal: "狐狸" },
-            { text: "先列个详细的计划书，把所有可能想清楚。", animal: "水母" }
+        { q: "要你尝试一件完全没做过的事，你会？", options: [
+            { text: "当成新挑战，快速锁定做法，迎难而上直接干。", animal: "狼" },
+            { text: "好奇心爆棚，兴奋地边试边玩，享受新奇体验。", animal: "蝴蝶" },
+            { text: "先观察别人怎么做，灵活偷师，找到省力捷径再上手。", animal: "狐狸" },
+            { text: "容易犹豫退缩，怕麻烦，宁愿继续待在熟悉舒适区。", animal: "水母" }
         ]},
-        { q: "别人踩了你的雷区，你会怎么做？", options: [
-            { text: "瞬间爆炸，直接把雷区炸平。", animal: "刺猬" },
-            { text: "暗暗记仇，找机会报复回去。", animal: "兔子" },
-            { text: "默默在心里疯狂扣分，扣完直接离开。", animal: "海豚" },
-            { text: "忍不住阴阳怪气地嘲讽几句。", animal: "小鹿" }
+        { q: "别人踩到你的雷区，你会怎么做？", options: [
+            { text: "当场炸毛或冷脸警告，让对方立刻知道你不好惹。", animal: "刺猬" },
+            { text: "表面可能愣住，心里已经受伤记仇，之后很难再原谅。", animal: "兔子" },
+            { text: "表面不翻脸，内心迅速抽离，转身去别处找乐子。", animal: "海豚" },
+            { text: "先被吓一跳或后退一步，若对方得寸进尺才会露出锋芒。", animal: "小鹿" }
         ]},
-        { q: "别人夸你的时候，你心里在想什么？", options: [
-            { text: "表面谦虚，心里狂喜：“多夸点，我爱听！”", animal: "猫" },
-            { text: "理智分析：“无事献殷勤，必有妖。”", animal: "狗" },
-            { text: "极度害羞，觉得不好意思：“没有啦。”", animal: "猪" },
-            { text: "表面微笑，心里高冷：“算你有眼光。”", animal: "树懒" }
+        { q: "别人真心夸你时，你内心更接近？", options: [
+            { text: "嘴上淡定傲娇，心里其实很受用，但不会轻易表现。", animal: "猫" },
+            { text: "很容易满足，一句肯定就能高兴一整天，尾巴都要摇起来。", animal: "狗" },
+            { text: "憨憨一笑受宠若惊，觉得大家都挺友善，心态超好。", animal: "猪" },
+            { text: "表面波澜不惊，内心想的是“嗯，说得挺客观”。", animal: "树懒" }
         ]},
-        { q: "如果你陷入了深深的内耗，你会怎么走出来？", options: [
-            { text: "靠理智把逻辑盘清楚，自我开导。", animal: "考拉" },
-            { text: "极度渴望有人能抱抱我，需要别人的陪伴。", animal: "仓鼠" },
-            { text: "去研究点奇奇怪怪的东西，转移注意力。", animal: "天鹅" },
-            { text: "什么也不干，等时间冲淡一切。", animal: "猫头鹰" }
+        { q: "陷入深度内耗时，你通常怎么走出来？", options: [
+            { text: "缩回熟悉的舒适窝里，靠稳定作息和安静陪伴回血。", animal: "考拉" },
+            { text: "找靠谱的人抱抱，或者把东西整理得有条理来获得安全感。", animal: "仓鼠" },
+            { text: "靠审美、自我要求和体面把情绪整理好，绝不允许自己狼狈。", animal: "天鹅" },
+            { text: "深夜独处，把整件事的逻辑和因果彻底想明白才算翻篇。", animal: "猫头鹰" }
         ]},
-        { q: "在亲密关系里，你绝对不能容忍的是：", options: [
-            { text: "对方冷暴力，不给我任何回应。", animal: "乌鸦" },
-            { text: "对方不给我留私人空间，过度干涉。", animal: "蛇" },
-            { text: "对方跟其他人走得太近，哪怕只是暧昧。", animal: "企鹅" },
-            { text: "对方破坏了我的规矩，打乱了我的计划。", animal: "熊" }
+        { q: "在亲密关系里，你最不能容忍的是？", options: [
+            { text: "被欺骗、被当成傻子耍，或对方动你在乎的人。", animal: "乌鸦" },
+            { text: "边界被无视、温度忽冷忽热，忠诚被轻易背叛。", animal: "蛇" },
+            { text: "对方破坏承诺、打破既定规则，或者跟别人走得太近。", animal: "企鹅" },
+            { text: "有人触碰你的底线，打乱你保护好的安稳和秩序。", animal: "熊" }
         ]},
-        { q: "突然下起暴雨，你被困在便利店，你会：", options: [
-            { text: "觉得挺有意思，顺便买点好吃的，既来之则安之。", animal: "狼" },
-            { text: "疯狂看天气预报，计算雨什么时候停，非常焦躁。", animal: "蝴蝶" },
-            { text: "觉得无所谓，靠在椅子上睡一觉。", animal: "狐狸" },
-            { text: "跟旁边同样被困的陌生人搭话，一起吐槽天气。", animal: "水母" }
+        { q: "突然下暴雨被困在便利店，你会？", options: [
+            { text: "既来之则安之，顺便调整计划，等雨小一点高效撤离。", animal: "狼" },
+            { text: "觉得像意外插曲，干脆买点新奇零食，在里面找点小乐趣。", animal: "蝴蝶" },
+            { text: "先观察情况、找最舒服的等待方式，顺便想好备用路线。", animal: "狐狸" },
+            { text: "无所谓地找个角落待着，随遇而安，等雨自己停。", animal: "水母" }
         ]},
-        { q: "如果明天就是世界末日，今晚你会做什么？", options: [
-            { text: "疯狂打电话，和所有爱的人告别。", animal: "刺猬" },
-            { text: "像往常一样，该吃吃该睡睡，保持稳定。", animal: "兔子" },
-            { text: "一个人躲起来，看最后一场电影。", animal: "海豚" },
-            { text: "穿上最贵的衣服，去大街上狂欢或发疯。", animal: "小鹿" }
+        { q: "如果明天就是世界末日，今晚你会？", options: [
+            { text: "保持最后的体面与边界，独自或只和最重要的人安静告别。", animal: "刺猬" },
+            { text: "紧紧抱住最在乎的人，把没说出口的爱和委屈都哭出来。", animal: "兔子" },
+            { text: "拉着喜欢的人去玩、去疯、去制造最后一次浪漫回忆。", animal: "海豚" },
+            { text: "找一个安静温柔的地方，静静看一场日落直到最后。", animal: "小鹿" }
         ]}
     ];
 
-    const dimensions = ["能量充电", "社交面具", "应激防御", "情绪内核", "行事逻辑", "隐藏反差"];
-    
     const dimDesc = {
-        "能量充电": { high: "⚡ 你的能量来源于极度专注的自我空间，回血很慢，但一旦充满就会极其高效。", mid: "⚡ 你懂得如何平衡消耗与补充，在人群和自我之间能找到不错的平衡点。", low: "⚡ 你的能量可能多来源于外界刺激或他人，难以忍受长时间的绝对孤独。" },
-        "社交面具": { high: "🎭 你非常懂得察言观色，在不同的人面前能完美切换面具，社交技巧高超。", mid: "🎭 你拥有自己的社交底线，不圆滑也不尖锐，能维持体面的人际关系。", low: "🎭 你极度真实，不喜欢伪装，面具对你来说太沉重，你更愿意直来直去。" },
-        "应激防御": { high: "🛡️ 你的防御机制非常强。遇到冲突，你会本能地开启反击或重度逃避来保护自己。", mid: "🛡️ 你有理智的防御机制，面对冲突能勉强保持冷静，但依然会感到内耗。", low: "🛡️ 你内心充满安全感，面对冒犯或危机往往比较佛系，很难有事能真正伤到你。" },
-        "情绪内核": { high: "💧 你的情绪感知力极高，内核波涛汹涌，共情能力一流，但也容易陷入emo。", mid: "💧 你有正常的喜怒哀乐，能感知他人的痛苦，但大部分时候情绪相对稳定。", low: "💧 你的情绪非常稳定甚至有点钝感，很少有大喜大悲，是个极佳的倾听者。" },
-        "行事逻辑": { high: "🧠 你的行事逻辑极具策略性，深思熟虑，注重目标和效率，极少拍脑门做决定。", mid: "🧠 你在感性与理性间游走，做事有自己的节奏，偶尔会冲动，但大方向不偏。", low: "🧠 你做事全凭直觉和心情，讨厌计划被打乱，更愿意享受当下的随机性。" },
-        "隐藏反差": { high: "🎭 你拥有极强的反差感。你在人前展现的，往往与你真实的内心世界截然不同。", mid: "🎭 你在熟悉的人面前会稍微卸下伪装，你的反差感并没有那么大。", low: "🎭 表里如一就是你的代名词，你所见即是你，真诚得没有一丝伪装。" }
+        "支配性": {
+            high: "习惯掌握主动权与决策权，有主见、有气场，不喜欢被随意安排。",
+            mid: "在熟悉领域会主动掌舵，在非核心事项上也能配合他人，收放相对自如。",
+            low: "更偏爱平等、顺其自然的相处方式，不喜欢强压别人，也反感被强行控制。"
+        },
+        "审美性": {
+            high: "对氛围、质感、体面与美感极其敏感，哪怕独自一人也要保持自己的格调。",
+            mid: "懂得欣赏美与舒适感，注重生活品质，但不会过度追求形式上的完美。",
+            low: "更看重实用与自在，不被精致感束缚，随性舒服就是最好的状态。"
+        },
+        "安全感": {
+            high: "内心秩序笃定，自我调节与抗压能力较强，很少因外界波动而长期焦虑。",
+            mid: "整体情绪稳定，但面对突发变化或重要关系变动时仍需要缓冲与确认。",
+            low: "感知细腻敏锐，容易因环境变化、冷落或不确定性而紧绷，需要明确偏爱与稳定回应。"
+        },
+        "灵活性": {
+            high: "随机应变能力极强，思维跳跃、点子多，能迅速适应新环境和新玩法。",
+            mid: "在稳定与变化之间保持平衡，计划被改动时会调整节奏，但也能守住大方向。",
+            low: "更偏爱固定节奏与可预期流程，讨厌临时打乱计划，习惯在自己的秩序里深耕。"
+        },
+        "社交性": {
+            high: "善于破冰和连接人群，人际互动能给你充电，是天然的破冰者和气氛润滑剂。",
+            mid: "具备体面的社交能力，能合群也能独处，社交消耗与独处回血大致平衡。",
+            low: "社交电量有限，更享受小范围深交或绝对独处，人多的场合容易感到疲惫。"
+        },
+        "服从性": {
+            high: "尊重规则、配合度高，重承诺、认死理，一旦认同就愿意长期坚守。",
+            mid: "该守的规则会遵守，但也保留自己的判断，不会无底线盲从。",
+            low: "反骨与自我意识强，抗拒不合理束缚，只服从内心认可的价值与秩序。"
+        },
+        "力量感": {
+            high: "关键时刻扛事能力与爆发力很强，气场沉稳，能给人极强的托底安全感。",
+            mid: "平时温和内敛，遇到真正要硬扛的局面也能爆发韧劲与执行力。",
+            low: "不靠强硬外壳立身，更擅长以柔软、巧劲或轻盈方式化解压力。"
+        }
     };
 
     let currentQIndex = 0;
-    let userAnswers = new Array(questions.length).fill(null); 
+    let userAnswers = new Array(questions.length).fill(null);
     let radarChartInstance = null;
+    let currentEncIndex = 0;
+    const animalKeys = Object.keys(animalsDB);
 
     window.onload = () => {
+        const watermark = document.getElementById('watermarkLayer');
         const grid = document.getElementById('animalGrid');
-        const emojis = ["🐱", "🐶", "🐰", "🐷", "🐹", "🦊", "🐍", "🐺", "🐻", "🐬", "🪼", "🐧", "🦉", "🦢", "🐦‍⬛", "🦋", "🦥", "🦔", "🐨", "🦌"];
-        emojis.forEach(e => {
+
+        animalKeys.forEach((key, idx) => {
+            const data = animalsDB[key];
+
+            // 水印
+            const wm = document.createElement('span');
+            wm.innerText = data.emoji;
+            watermark.appendChild(wm);
+
+            // 动物塑图鉴网格
             const box = document.createElement('div');
             box.className = 'animal-box';
-            box.innerHTML = `<span>${e}</span>`;
+            box.innerHTML = `<span>${data.emoji}</span><span class="animal-box-name">${key}</span>`;
+            box.onclick = () => openEncyclopedia(idx);
             grid.appendChild(box);
+        });
+
+        renderEncyclopediaSlides();
+
+        // 兑换码回车监听
+        const codeInput = document.getElementById('codeInput');
+        codeInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') verifyCodeAndStart();
         });
     };
 
     function switchPage(pageId) {
         document.querySelectorAll('.page').forEach(p => {
             p.classList.remove('active');
-            p.style.display = 'none'; 
+            p.style.display = 'none';
         });
         const target = document.getElementById(pageId);
-        target.style.display = (pageId === 'startPage') ? 'flex' : 'block'; 
+        target.style.display = (pageId === 'startPage') ? 'flex' : 'block';
         target.classList.add('active');
-        window.scrollTo(0, 0); 
+        window.scrollTo(0, 0);
     }
 
+    // ========== 兑换码功能 ==========
+    function openCodeModal() {
+        const modal = document.getElementById('codeModal');
+        const input = document.getElementById('codeInput');
+        const err = document.getElementById('codeError');
+        input.value = '';
+        err.innerText = '';
+        modal.classList.add('active');
+        setTimeout(() => input.focus(), 100);
+    }
+
+    function closeCodeModal() {
+        document.getElementById('codeModal').classList.remove('active');
+    }
+
+    function verifyCodeAndStart() {
+        const input = document.getElementById('codeInput');
+        const err = document.getElementById('codeError');
+        const code = (input.value || '').trim().toUpperCase();
+        if (code === 'AN0909') {
+            closeCodeModal();
+            startTest();
+        } else {
+            err.innerText = '兑换码不正确，请输入正确兑换码';
+        }
+    }
+
+    // ========== 完整图鉴/解析页 ==========
+    function renderEncyclopediaSlides() {
+        const track = document.getElementById('encTrack');
+        const dots = document.getElementById('encDots');
+        track.innerHTML = '';
+        dots.innerHTML = '';
+
+        animalKeys.forEach((key, idx) => {
+            const d = animalsDB[key];
+            const slide = document.createElement('div');
+            slide.className = 'enc-slide';
+            const habitHtml = d.encyclopedia.map(item => `<div class="enc-habit-item">${item}</div>`).join('');
+
+            slide.innerHTML = `
+                <div>
+                    <div class="enc-eyebrow">测测你的动物原型</div>
+                    <div class="enc-title">你的动物原型</div>
+                    <div class="enc-center">
+                        <div class="enc-emoji">${d.emoji}</div>
+                        <div class="enc-animal-name">${key}</div>
+                        <div class="enc-archetype">${d.archetype}</div>
+                    </div>
+                    <div class="enc-quote-box">
+                        <div class="enc-traits">${d.traits.join(' · ')}</div>
+                        <div class="enc-habit-list">${habitHtml}</div>
+                    </div>
+                </div>
+                <div class="enc-footer">
+                    <span>趣味自我探索 · 每一种性格，都有自己的光</span>
+                    <span class="enc-page-num">${idx + 1} / ${animalKeys.length}</span>
+                </div>
+            `;
+            track.appendChild(slide);
+
+            const dot = document.createElement('div');
+            dot.className = 'enc-dot' + (idx === 0 ? ' active' : '');
+            dot.onclick = () => scrollToEncyclopediaSlide(idx);
+            dots.appendChild(dot);
+        });
+
+        track.onscroll = () => {
+            const slideWidth = track.clientWidth;
+            if (!slideWidth) return;
+            const idx = Math.round(track.scrollLeft / (slideWidth + 14));
+            updateEncyclopediaIndex(Math.max(0, Math.min(idx, animalKeys.length - 1)));
+        };
+    }
+
+    function openEncyclopedia(index = 0) {
+        switchPage('encyclopediaPage');
+        requestAnimationFrame(() => {
+            scrollToEncyclopediaSlide(index);
+        });
+    }
+
+    function scrollToEncyclopediaSlide(index) {
+        const track = document.getElementById('encTrack');
+        const slide = track.children[index];
+        if (!slide) return;
+        track.scrollTo({ left: slide.offsetLeft - 16, behavior: 'smooth' });
+        updateEncyclopediaIndex(index);
+    }
+
+    function updateEncyclopediaIndex(index) {
+        currentEncIndex = index;
+        const dots = document.querySelectorAll('.enc-dot');
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === index);
+        });
+        document.getElementById('encPrevBtn').disabled = index === 0;
+        document.getElementById('encNextBtn').disabled = index === animalKeys.length - 1;
+        const activeDot = dots[index];
+        if (activeDot) activeDot.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+
+    function moveEncyclopedia(delta) {
+        const next = Math.max(0, Math.min(currentEncIndex + delta, animalKeys.length - 1));
+        scrollToEncyclopediaSlide(next);
+    }
+
+    // ========== 测试流程 ==========
     function startTest() {
         currentQIndex = 0;
         userAnswers = new Array(questions.length).fill(null);
@@ -519,16 +1416,16 @@
     function renderQuestion() {
         const qData = questions[currentQIndex];
         document.getElementById('qNum').innerText = `第 ${currentQIndex + 1} / ${questions.length} 题`;
-        document.getElementById('progressBar').style.width = `${((currentQIndex) / questions.length) * 100}%`;
+        document.getElementById('progressBar').style.width = `${((currentQIndex + 1) / questions.length) * 100}%`;
         document.getElementById('qText').innerText = qData.q;
-        
+
         const optionsList = document.getElementById('optionsList');
         optionsList.innerHTML = '';
-        
+
         qData.options.forEach((opt) => {
             const div = document.createElement('div');
             div.className = 'option';
-            if(userAnswers[currentQIndex] && userAnswers[currentQIndex].text === opt.text) {
+            if (userAnswers[currentQIndex] && userAnswers[currentQIndex].text === opt.text) {
                 div.classList.add('selected');
             }
             div.innerText = opt.text;
@@ -541,11 +1438,7 @@
         });
 
         const nextBtn = document.getElementById('nextBtn');
-        if (currentQIndex === questions.length - 1) {
-            nextBtn.innerText = "查看结果";
-        } else {
-            nextBtn.innerText = "下一题";
-        }
+        nextBtn.innerText = currentQIndex === questions.length - 1 ? '查看结果' : '下一题';
     }
 
     function prevQuestion() {
@@ -557,10 +1450,9 @@
 
     function nextQuestion() {
         if (!userAnswers[currentQIndex]) {
-            alert("请先选择一个答案哦~");
+            alert('请先选择一个答案哦~');
             return;
         }
-
         if (currentQIndex < questions.length - 1) {
             currentQIndex++;
             renderQuestion();
@@ -570,92 +1462,98 @@
         }
     }
 
-    // 【修复1】先切页，再容错保存历史，再容错渲染结果
+    // 计算最终结果与个性化7维分数
     function calculateResult() {
         let animalCounts = {};
-
         userAnswers.forEach(ans => {
-            if(!ans) return;
+            if (!ans) return;
             animalCounts[ans.animal] = (animalCounts[ans.animal] || 0) + 1;
         });
 
-        let sortedAnimals = Object.keys(animalCounts).sort((a, b) => animalCounts[b] - animalCounts[a]);
+        // 按出现次数降序；若并列，再按该动物默认维度总分辅助
+        let sortedAnimals = Object.keys(animalCounts).sort((a, b) => {
+            if (animalCounts[b] !== animalCounts[a]) return animalCounts[b] - animalCounts[a];
+            const sumA = animalsDB[a].radar.reduce((x, y) => x + y, 0);
+            const sumB = animalsDB[b].radar.reduce((x, y) => x + y, 0);
+            return sumB - sumA;
+        });
         let mainAnimal = sortedAnimals[0] || "猫";
 
-        // 先切到结果页，保证可见、雷达图容器有宽高
+        // 结合主动物原型与用户实际选项，计算7大维度100分制得分
+        const baseRadar = animalsDB[mainAnimal].radar;
+        const pickedList = userAnswers.filter(Boolean);
+        const avgRadar = dimensions.map((_, idx) => {
+            if (!pickedList.length) return baseRadar[idx];
+            const total = pickedList.reduce((sum, ans) => sum + animalsDB[ans.animal].radar[idx], 0);
+            return total / pickedList.length;
+        });
+        const finalRadar = dimensions.map((_, idx) => {
+            const val = baseRadar[idx] * 0.65 + avgRadar[idx] * 0.35;
+            return Math.max(10, Math.min(100, Math.round(val)));
+        });
+
         switchPage('resultPage');
-
-        // 保存历史失败不影响主流程
-        try {
-            saveToHistory(mainAnimal);
-        } catch (e) {
-            console.warn('保存历史失败', e);
-        }
-
-        // 渲染结果，内部兜底
-        try {
-            renderResultView(mainAnimal);
-        } catch (e) {
-            console.error('渲染结果失败', e);
+        try { saveToHistory(mainAnimal); } catch (e) { console.warn(e); }
+        try { renderResultView(mainAnimal, finalRadar); } catch (e) {
+            console.error(e);
             alert('结果加载出了点问题，请刷新重试');
         }
     }
 
-    function renderResultView(mainAnimal) {
+    function renderResultView(mainAnimal, customRadar) {
         const dbData = animalsDB[mainAnimal];
         if (!dbData) return;
 
-        const randomTop = Math.floor(Math.random() * 15) + 1;
-        const animalRadarData = dbData.radar; 
-
         document.getElementById('rEmoji').innerText = dbData.emoji;
         document.getElementById('rName').innerText = mainAnimal;
-        document.getElementById('rBadge').innerText = `你是 TOP ${randomTop}% 的${mainAnimal}塑`;
+        document.getElementById('rArchetype').innerText = dbData.archetype;
+
+        const traitsRow = document.getElementById('rTraitsRow');
+        traitsRow.innerHTML = dbData.traits.map(t => `<span class="res-trait-pill">${t}</span>`).join('');
+
         document.getElementById('rQuote').innerText = dbData.quote;
-        document.getElementById('rTitle').innerText = dbData.title;
-        document.getElementById('rTag').innerText = dbData.tag;
-        document.getElementById('rDetail').innerText = dbData.desc;
+
+        // 核心画像改为图鉴的 1~4 条内容，不含标签
+        const detailEl = document.getElementById('rDetail');
+        detailEl.innerHTML = dbData.encyclopedia
+            .map(item => `<div class="habit-item">${item}</div>`)
+            .join('');
+
         document.getElementById('rWork').innerText = dbData.work;
         document.getElementById('rLove').innerText = dbData.love;
 
-        drawRadarChart(animalRadarData);
-        renderDimensionList(animalRadarData);
+        const radarData = customRadar || dbData.radar;
+        drawRadarChart(radarData);
+        renderDimensionList(radarData);
     }
 
-    // 【修复2】echarts 不存在时给出提示，不抛错；渲染包 try/catch
     function drawRadarChart(radarData) {
-        let chartDom = document.getElementById('radarChart');
-
+        const chartDom = document.getElementById('radarChart');
         if (typeof echarts === 'undefined') {
-            chartDom.innerHTML =
-                '<div style="padding:40px 20px;text-align:center;color:#999;font-size:14px;">' +
-                '图表组件加载失败，请检查网络后刷新重试</div>';
+            chartDom.innerHTML = '<div style="padding:40px 20px;text-align:center;color:#999;font-size:14px;">图表组件加载失败，请检查网络后刷新重试</div>';
             return;
         }
-
         if (radarChartInstance) {
             try { radarChartInstance.dispose(); } catch (e) {}
             radarChartInstance = null;
         }
-
         try {
             radarChartInstance = echarts.init(chartDom);
-
-            let option = {
+            const option = {
                 radar: {
-                    indicator: dimensions.map(d => ({ name: d, max: 6 })),
-                    shape: 'polygon', 
-                    splitNumber: 5, 
-                    radius: '68%', 
-                    center: ['50%', '50%'], 
+                    indicator: dimensions.map(d => ({ name: d, max: 100 })),
+                    shape: 'polygon',
+                    splitNumber: 4,
+                    radius: '66%',
+                    center: ['50%', '52%'],
                     axisName: {
-                        color: '#333',
-                        fontSize: 14,
+                        color: '#4f417c',
+                        fontSize: 13,
                         fontWeight: 'bold'
                     },
                     splitArea: {
                         areaStyle: {
-                            color: ['transparent', '#fafafa', 'transparent', '#fafafa', 'transparent']
+                            color: ['rgba(124,105,181,0.03)', 'rgba(124,105,181,0.07)']
                         }
                     },
                     axisLine: { lineStyle: { color: '#ddd' } },
@@ -666,22 +1564,19 @@
                     data: [{
                         value: radarData,
                         name: '性格维度',
-                        areaStyle: { color: 'rgba(124, 105, 181, 0.3)' }, 
-                        lineStyle: { color: '#7c69b5', width: 3 }, 
+                        areaStyle: { color: 'rgba(124, 105, 181, 0.3)' },
+                        lineStyle: { color: '#7c69b5', width: 3 },
                         itemStyle: { color: '#7c69b5', borderColor: '#fff', borderWidth: 2 }
                     }]
                 }]
             };
-
             radarChartInstance.setOption(option);
             setTimeout(() => {
                 try { radarChartInstance && radarChartInstance.resize(); } catch (e) {}
             }, 100);
         } catch (e) {
-            console.warn('雷达图渲染失败', e);
-            chartDom.innerHTML =
-                '<div style="padding:40px 20px;text-align:center;color:#999;font-size:14px;">' +
-                '图表渲染失败</div>';
+            console.warn(e);
+            chartDom.innerHTML = '<div style="padding:40px 20px;text-align:center;color:#999;font-size:14px;">图表渲染失败</div>';
         }
     }
 
@@ -690,30 +1585,30 @@
         list.innerHTML = '';
 
         dimensions.forEach((dim, index) => {
-            let score = radarData[index];
-            let percent = Math.min((score / 6) * 100, 100);
-            
-            let levelStr = "低";
+            const score = radarData[index];
+            let levelStr = '低';
             let descStr = dimDesc[dim].low;
-            if (score >= 4) {
-                levelStr = "高";
+            if (score >= 75) {
+                levelStr = '高';
                 descStr = dimDesc[dim].high;
-            } else if (score >= 2) {
-                levelStr = "中";
+            } else if (score >= 45) {
+                levelStr = '中';
                 descStr = dimDesc[dim].mid;
             }
 
             const card = document.createElement('div');
             card.className = 'dim-card';
             card.innerHTML = `
-                <div class="dim-title">${dim}</div>
-                <div class="dim-score-row">
-                    <span class="dim-score">${score}</span>
-                    <span class="dim-score-total">/6</span>
-                    <span class="dim-level">${levelStr}</span>
+                <div class="dim-header">
+                    <div class="dim-title">${dim}</div>
+                    <div class="dim-score-wrap">
+                        <span class="dim-score">${score}</span>
+                        <span class="dim-score-total">/100</span>
+                        <span class="dim-level">${levelStr}</span>
+                    </div>
                 </div>
                 <div class="bar-bg">
-                    <div class="bar-fill" style="width: ${percent}%;"></div>
+                    <div class="bar-fill" style="width: ${score}%;"></div>
                 </div>
                 <div class="dim-desc">${descStr}</div>
             `;
@@ -721,21 +1616,19 @@
         });
     }
 
-    // 历史记录：全部容错，localStorage 不可用也不崩
+    // ========== 历史记录 ==========
     function saveToHistory(mainAnimal) {
         try {
-            let history = JSON.parse(localStorage.getItem('animalTestHistory_v10') || '[]');
+            let history = JSON.parse(localStorage.getItem('animalTestHistory_v12') || '[]');
             if (!Array.isArray(history)) history = [];
-
-            let newRecord = {
+            const newRecord = {
                 animal: mainAnimal,
                 emoji: animalsDB[mainAnimal].emoji,
                 time: new Date().toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })
             };
-
             history.unshift(newRecord);
-            if(history.length > 10) history.pop(); 
-            localStorage.setItem('animalTestHistory_v10', JSON.stringify(history));
+            if (history.length > 10) history.pop();
+            localStorage.setItem('animalTestHistory_v12', JSON.stringify(history));
         } catch (e) {
             console.warn('localStorage 写入失败', e);
         }
@@ -755,12 +1648,11 @@
         const list = document.getElementById('historyList');
         let history = [];
         try {
-            history = JSON.parse(localStorage.getItem('animalTestHistory_v10') || '[]');
+            history = JSON.parse(localStorage.getItem('animalTestHistory_v12') || '[]');
             if (!Array.isArray(history)) history = [];
         } catch (e) {
             history = [];
         }
-        
         if (history.length === 0) {
             list.innerHTML = `<p style="text-align:center; color:#888; margin: 20px 0;">暂无记录，快去测测吧~</p>`;
         } else {
@@ -769,7 +1661,7 @@
                     <div style="display:flex; align-items:center; gap:10px;">
                         <span style="font-size:24px;">${item.emoji}</span>
                         <div>
-                            <div class="history-animal">${item.animal}</div>
+                            <div class="history-animal">${item.animal} · ${animalsDB[item.animal]?.archetype || ''}</div>
                             <div style="font-size:12px; color:#999; margin-top:4px;">${item.time}</div>
                         </div>
                     </div>
@@ -779,26 +1671,22 @@
         }
     }
 
-    // 【修复3】先切页，再容错渲染历史结果
     function viewHistoryDetail(index) {
         let history = [];
         try {
-            history = JSON.parse(localStorage.getItem('animalTestHistory_v10') || '[]');
+            history = JSON.parse(localStorage.getItem('animalTestHistory_v12') || '[]');
             if (!Array.isArray(history)) history = [];
         } catch (e) {
             history = [];
         }
-
-        let record = history[index];
+        const record = history[index];
         if (!record) return;
-
         toggleHistoryModal();
         switchPage('resultPage');
-
         try {
-            renderResultView(record.animal);
+            renderResultView(record.animal, animalsDB[record.animal].radar);
         } catch (e) {
-            console.error('历史结果渲染失败', e);
+            console.error(e);
         }
     }
 </script>
